@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculus I — 320+ Engineering Problem Sets</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=JetBrains+Mono:ital,wght@0,400;0,600;0,700;1,400&family=Archivo:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#060810;--s1:#0a0d16;--s2:#0f1320;--s3:#141826;
+  --b1:#1c2235;--b2:#222a40;--bdr:#1a2333;
+  --c1:#00d4ff;--c2:#ff6b35;--c3:#7fff6b;--c4:#ff4d9e;--c5:#ffd700;--c6:#b388ff;
+  --txt:#e2e8f0;--muted:#4a5568;--muted2:#718096;--faint:#2d3748;--red:#fc8181;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--txt);font-family:'Archivo',sans-serif;font-size:15px;line-height:1.7;overflow-x:hidden;}
+::-webkit-scrollbar{width:5px;}::-webkit-scrollbar-track{background:var(--bg);}::-webkit-scrollbar-thumb{background:var(--b2);border-radius:3px;}
+body::before{content:'';position:fixed;top:0;left:0;width:100%;height:100%;background-image:linear-gradient(rgba(0,212,255,.018) 1px,transparent 1px),linear-gradient(90deg,rgba(0,212,255,.018) 1px,transparent 1px);background-size:44px 44px;pointer-events:none;z-index:0;}
+#prog{position:fixed;top:0;left:0;height:2px;background:linear-gradient(90deg,var(--c1),var(--c4));z-index:9999;transition:width .08s;}
+/* SIDEBAR */
+#sb{position:fixed;top:0;left:0;width:258px;height:100vh;background:var(--s1);border-right:1px solid var(--bdr);overflow-y:auto;z-index:500;display:flex;flex-direction:column;}
+#sb::-webkit-scrollbar{width:3px;}
+.sb-top{padding:20px 16px 14px;border-bottom:1px solid var(--bdr);}
+.sb-top h1{font-family:'Archivo Black',sans-serif;font-size:15px;text-transform:uppercase;letter-spacing:.07em;color:var(--c1);line-height:1.2;}
+.sb-top p{font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--muted2);margin-top:3px;letter-spacing:.1em;}
+.sb-kpi{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--bdr);}
+.kpi{background:var(--s1);padding:9px 12px;text-align:center;}
+.kpi .n{font-family:'Archivo Black',sans-serif;font-size:22px;color:var(--c1);}
+.kpi .l{font-family:'JetBrains Mono',monospace;font-size:8px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;}
+.sb-sec{padding:10px 16px 3px;font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-top:2px;}
+.sb-lnk{display:flex;align-items:center;justify-content:space-between;padding:6px 16px;font-size:10.5px;color:var(--muted2);cursor:pointer;border-left:2px solid transparent;transition:all .14s;font-family:'JetBrains Mono',monospace;line-height:1.3;}
+.sb-lnk:hover,.sb-lnk.act{color:var(--c1);border-left-color:var(--c1);background:rgba(0,212,255,.04);}
+.sb-cnt{font-size:9px;background:var(--s3);padding:1px 6px;border-radius:10px;color:var(--muted);flex-shrink:0;margin-left:6px;}
+.sb-lnk.act .sb-cnt{color:var(--c1);}
+/* MAIN */
+#main{margin-left:258px;position:relative;z-index:1;}
+.hero{padding:52px 52px 38px;background:linear-gradient(135deg,var(--s2),var(--bg));border-bottom:1px solid var(--bdr);position:relative;overflow:hidden;}
+.hero::before{content:'d/dx';position:absolute;right:30px;top:50%;transform:translateY(-50%);font-family:'Archivo Black',sans-serif;font-size:130px;color:rgba(0,212,255,.025);pointer-events:none;line-height:1;}
+.h-tag{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.18em;color:var(--c1);text-transform:uppercase;margin-bottom:12px;}
+.hero h1{font-family:'Archivo Black',sans-serif;font-size:58px;line-height:.93;text-transform:uppercase;margin-bottom:12px;}
+.hero h1 em{color:var(--c1);font-style:normal;}
+.hero p{font-size:14px;color:var(--muted2);max-width:540px;line-height:1.6;}
+.tags{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap;}
+.tag{padding:4px 12px;border-radius:3px;font-family:'JetBrains Mono',monospace;font-size:10px;border:1px solid;letter-spacing:.05em;}
+.t1{border-color:rgba(127,255,107,.3);color:var(--c3);background:rgba(127,255,107,.05);}
+.t2{border-color:rgba(255,215,0,.3);color:var(--c5);background:rgba(255,215,0,.05);}
+.t3{border-color:rgba(255,107,53,.3);color:var(--c2);background:rgba(255,107,53,.05);}
+.t4{border-color:rgba(252,129,129,.3);color:var(--red);background:rgba(252,129,129,.05);}
+/* FILTER BAR */
+.fbar{padding:11px 52px;background:var(--s1);border-bottom:1px solid var(--bdr);display:flex;align-items:center;gap:6px;position:sticky;top:0;z-index:400;flex-wrap:wrap;}
+.fb{padding:5px 12px;border:1px solid var(--bdr);background:transparent;font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--muted2);border-radius:3px;cursor:pointer;transition:all .14s;letter-spacing:.04em;}
+.fb:hover,.fb.on{background:var(--c1);border-color:var(--c1);color:var(--bg);}
+.fsrch{margin-left:auto;padding:6px 12px;border:1px solid var(--bdr);background:var(--s2);color:var(--txt);font-family:'JetBrains Mono',monospace;font-size:11px;border-radius:3px;width:178px;}
+.fsrch:focus{outline:none;border-color:var(--c1);}
+.fsrch::placeholder{color:var(--muted);}
+.fxp{padding:5px 13px;border:1px solid var(--b2);background:transparent;font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--muted2);border-radius:3px;cursor:pointer;transition:all .14s;}
+.fxp:hover{background:var(--c4);border-color:var(--c4);color:#fff;}
+/* CHAPTERS */
+#chs{padding:0 52px 80px;}
+.chapter{margin-top:54px;scroll-margin-top:58px;}
+.ch-hd{display:flex;align-items:center;gap:12px;margin-bottom:7px;}
+.ch-no{font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--muted);border:1px solid var(--b1);padding:2px 6px;border-radius:2px;}
+.ch-ti{font-family:'Archivo Black',sans-serif;font-size:26px;text-transform:uppercase;letter-spacing:.03em;line-height:1;}
+.ch-tier{margin-left:auto;font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:.1em;text-transform:uppercase;padding:3px 8px;border-radius:2px;white-space:nowrap;}
+.ch-line{height:1px;margin:7px 0 10px;}
+.ch-intro{font-size:13px;color:var(--muted2);margin-bottom:9px;max-width:700px;line-height:1.6;}
+.ch-keys{background:var(--s2);border:1px solid var(--bdr);border-left:3px solid var(--c1);padding:9px 14px;border-radius:3px;margin-bottom:18px;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted2);line-height:1.7;}
+.ch-keys strong{display:block;font-size:8px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:4px;}
+/* PROBLEMS */
+.prob{background:var(--s1);border:1px solid var(--bdr);border-radius:5px;margin-bottom:9px;overflow:hidden;transition:border-color .16s,box-shadow .16s;}
+.prob:hover{border-color:var(--b2);}
+.prob.open{border-color:var(--c1);box-shadow:0 0 18px rgba(0,212,255,.06);}
+.ph{display:flex;align-items:flex-start;gap:12px;padding:13px 17px;cursor:pointer;user-select:none;}
+.pn{font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--muted);min-width:34px;padding-top:2px;flex-shrink:0;}
+.pq{flex:1;font-size:14px;line-height:1.55;}
+.pq .m{font-family:'JetBrains Mono',monospace;color:var(--c1);font-size:13px;}
+.pm{display:flex;align-items:center;gap:7px;margin-left:8px;flex-shrink:0;}
+.dt{padding:2px 8px;border-radius:2px;font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.06em;}
+.d1{background:rgba(127,255,107,.07);color:var(--c3);border:1px solid rgba(127,255,107,.2);}
+.d2{background:rgba(255,215,0,.07);color:var(--c5);border:1px solid rgba(255,215,0,.2);}
+.d3{background:rgba(255,107,53,.07);color:var(--c2);border:1px solid rgba(255,107,53,.2);}
+.d4{background:rgba(252,129,129,.07);color:var(--red);border:1px solid rgba(252,129,129,.2);}
+.tog{width:22px;height:22px;border-radius:50%;border:1px solid var(--b2);background:transparent;color:var(--muted2);font-size:14px;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;transition:all .14s;line-height:1;}
+.prob.open .tog{background:var(--c1);border-color:var(--c1);color:var(--bg);}
+/* SOLUTION */
+.sol{display:none;border-top:1px solid var(--bdr);padding:16px 17px 16px 63px;background:var(--s2);}
+.prob.open .sol{display:block;}
+.sl{font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:.15em;text-transform:uppercase;color:var(--c1);margin-bottom:11px;}
+.steps{counter-reset:st;}
+.step{counter-increment:st;display:flex;gap:10px;margin-bottom:8px;align-items:flex-start;}
+.step::before{content:counter(st);min-width:20px;height:20px;background:var(--c1);color:var(--bg);border-radius:50%;font-size:9px;font-weight:700;font-family:'JetBrains Mono',monospace;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;}
+.step p{font-size:13.5px;line-height:1.6;}
+.step .m{font-family:'JetBrains Mono',monospace;color:var(--c1);font-size:13px;}
+.ans{margin-top:11px;padding:10px 14px;background:rgba(127,255,107,.04);border:1px solid rgba(127,255,107,.2);border-radius:4px;font-family:'JetBrains Mono',monospace;font-size:12.5px;color:var(--c3);}
+.ans::before{content:'✓  ANSWER:  ';font-size:8px;letter-spacing:.1em;color:var(--c3);}
+.eng{margin-top:9px;padding:10px 14px;background:rgba(0,212,255,.04);border-left:3px solid rgba(0,212,255,.4);border-radius:3px;font-size:13px;color:var(--muted2);}
+.eng strong{color:var(--c1);}
+.formula{background:rgba(0,0,0,.4);border:1px solid rgba(0,212,255,.15);border-left:3px solid var(--c1);padding:8px 13px;margin:7px 0;font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--c1);border-radius:3px;}
+.warn{padding:9px 13px;margin:7px 0;background:rgba(255,215,0,.04);border-left:3px solid var(--c5);border-radius:3px;font-size:12.5px;}
+.warn strong{color:var(--c5);}
+@media(max-width:860px){#sb{display:none;}#main{margin-left:0;}#chs,.hero,.fbar{padding-left:18px;padding-right:18px;}}
+</style>
+</head>
+<body>
+<div id="prog"></div>
+<aside id="sb">
+  <div class="sb-top"><h1>Calculus I<br>Problem Sets</h1><p>// Mechanical Engineering Track</p></div>
+  <div class="sb-kpi">
+    <div class="kpi"><div class="n" id="tot">0</div><div class="l">Problems</div></div>
+    <div class="kpi"><div class="n" id="solv">0</div><div class="l">Opened</div></div>
+  </div>
+  <div id="sbnav"></div>
+</aside>
+<main id="main">
+<div class="hero">
+  <div class="h-tag">// Calculus I · Mechanical Engineering Track</div>
+  <h1>320+<br><em>Calculus</em><br>Problems</h1>
+  <p>Complete step-by-step solutions. Limits, First Principles (Delta Method), Radicals, Derivatives, Optimization, Curve Tracing, and more — with real engineering context throughout.</p>
+  <div class="tags">
+    <span class="tag t1">★ Easy</span><span class="tag t2">★★ Medium</span><span class="tag t3">★★★ Hard</span><span class="tag t4">★★★★ Challenge</span>
+  </div>
+</div>
+<div class="fbar">
+  <button class="fb on" data-d="all">All</button>
+  <button class="fb" data-d="1">Easy</button>
+  <button class="fb" data-d="2">Medium</button>
+  <button class="fb" data-d="3">Hard</button>
+  <button class="fb" data-d="4">Challenge</button>
+  <input class="fsrch" id="srch" placeholder="Search problems...">
+  <button class="fxp" id="xpall">Expand All</button>
+</div>
+<div id="chs"></div>
+</main>
+
+<script>
+// ═══════════════════════════════════════════════════════════════════════
+// PROBLEM DATABASE
+// ═══════════════════════════════════════════════════════════════════════
+const DB = [];
+
+// ────────────────────────────────────────────────────────────────────────
+// CH 01 · FIRST PRINCIPLES — THE DELTA METHOD  (22 problems)
+// ────────────────────────────────────────────────────────────────────────
+DB.push({ id:'ch01', num:'01', title:'First Principles — The Delta Method', tier:'Foundation — Core', color:'#ffd700',
+  intro:'The delta method (definition of derivative) computes f\'(x) directly from the limit lim(h→0)[f(x+h)−f(x)]/h. This is where differentiation truly begins — before any rules exist.',
+  keys:'f\'(x) = lim(h→0) [f(x+h)−f(x)]/h · Binomial expansion · Rationalization for radicals · Cancelling h · Engineering interpretation as instantaneous rate',
+  P:[
+    {n:'1.01',d:1,q:'Use first principles to find f\'(x) for <m>f(x) = 3x + 5<\/m>.',
+     s:[{t:'Write the difference quotient: <m>[f(x+h)−f(x)]/h<\/m>'},{t:'<m>= [3(x+h)+5 − (3x+5)] / h<\/m>'},{t:'<m>= [3h] / h = 3<\/m>'},{t:'Take limit: <m>lim(h→0) 3 = 3<\/m>'}],
+     a:"f'(x) = 3",e:'The derivative of a linear function is its slope — confirmed here without needing any rules.'},
+    {n:'1.02',d:1,q:'Use first principles to differentiate <m>f(x) = x²<\/m>.',
+     s:[{t:'<m>[f(x+h)−f(x)]/h = [(x+h)²−x²]/h<\/m>'},{t:'Expand: <m>= [x²+2xh+h²−x²]/h = [2xh+h²]/h<\/m>'},{t:'<m>= 2x + h<\/m>'},{t:'<m>lim(h→0)(2x+h) = 2x<\/m>'}],
+     a:"f'(x) = 2x",e:'This is the power rule for n=2 — derived from scratch using only the definition.'},
+    {n:'1.03',d:1,q:'Use first principles to differentiate <m>f(x) = x³<\/m>.',
+     s:[{t:'<m>[(x+h)³−x³]/h<\/m>'},{t:'Expand: <m>(x+h)³=x³+3x²h+3xh²+h³<\/m>'},{t:'<m>= [3x²h+3xh²+h³]/h = 3x²+3xh+h²<\/m>'},{t:'<m>lim(h→0) = 3x²<\/m>'}],
+     a:"f'(x) = 3x²",e:'The power rule for n=3, derived from scratch.'},
+    {n:'1.04',d:1,q:'Use first principles to find the derivative of <m>f(x) = c<\/m> (constant).',
+     s:[{t:'<m>[f(x+h)−f(x)]/h = [c−c]/h = 0/h = 0<\/m>'},{t:'<m>lim(h→0) 0 = 0<\/m>'}],
+     a:"f'(x) = 0",e:'The derivative of a constant is zero — no change means no rate of change.'},
+    {n:'1.05',d:2,q:'Use first principles to differentiate <m>f(x) = √x<\/m>. (Rationalize the numerator.)',
+     s:[{t:'<m>[√(x+h) − √x] / h<\/m>'},{t:'Multiply by conjugate <m>(√(x+h)+√x)/(√(x+h)+√x)<\/m>:'},{t:'Numerator: <m>(x+h)−x = h<\/m>'},{t:'<m>= h / [h(√(x+h)+√x)] = 1/(√(x+h)+√x)<\/m>'},{t:'<m>lim(h→0) = 1/(√x+√x) = 1/(2√x)<\/m>'}],
+     a:"f'(x) = 1/(2√x)",e:'Rationalization is the KEY technique for radical functions — the conjugate cancels h without division. Used constantly in mechanics of materials formulas.'},
+    {n:'1.06',d:2,q:'Use first principles to differentiate <m>f(x) = √(2x+1)<\/m>.',
+     s:[{t:'<m>[√(2(x+h)+1)−√(2x+1)]/h = [√(2x+2h+1)−√(2x+1)]/h<\/m>'},{t:'Multiply by conjugate: numerator becomes <m>2h<\/m>'},{t:'<m>= 2h / [h(√(2x+2h+1)+√(2x+1))]<\/m>'},{t:'<m>= 2/(√(2x+2h+1)+√(2x+1))<\/m>'},{t:'<m>lim(h→0) = 2/(2√(2x+1)) = 1/√(2x+1)<\/m>'}],
+     a:"f'(x) = 1/√(2x+1)",e:'Generalises to: d/dx[√(ax+b)] = a/(2√(ax+b)).'},
+    {n:'1.07',d:2,q:'Find f\'(x) from first principles for <m>f(x) = 1/x<\/m>.',
+     s:[{t:'<m>[1/(x+h) − 1/x] / h<\/m>'},{t:'Combine fractions: <m>= [x−(x+h)] / [hx(x+h)] = −h/[hx(x+h)]<\/m>'},{t:'<m>= −1/[x(x+h)]<\/m>'},{t:'<m>lim(h→0) = −1/x²<\/m>'}],
+     a:"f'(x) = −1/x²",e:'The reciprocal function derivative — appears when differentiating flow resistance formulas.'},
+    {n:'1.08',d:2,q:'Use first principles for <m>f(x) = 1/√x<\/m>. (Rationalize to cancel h.)',
+     s:[{t:'<m>[1/√(x+h) − 1/√x] / h<\/m>'},{t:'Combine: <m>[√x − √(x+h)] / [h·√x·√(x+h)]<\/m>'},{t:'Multiply numerator/denominator by <m>(√x+√(x+h))<\/m>:'},{t:'Numerator: <m>x−(x+h) = −h<\/m>'},{t:'<m>= −h / [h·√x·√(x+h)·(√x+√(x+h))]<\/m>'},{t:'<m>= −1/(√x·√(x+h)·(√x+√(x+h)))<\/m>'},{t:'<m>lim(h→0) = −1/(√x·√x·2√x) = −1/(2x^(3/2))<\/m>'}],
+     a:"f'(x) = −1/(2x^(3/2))",e:'This is the power rule result for n=−1/2: d/dx[x^(−1/2)] = −(1/2)x^(−3/2). Confirmed from first principles.'},
+    {n:'1.09',d:2,q:'Use first principles to differentiate <m>f(x) = ax² + bx + c<\/m>.',
+     s:[{t:'<m>f(x+h) = a(x+h)²+b(x+h)+c = ax²+2axh+ah²+bx+bh+c<\/m>'},{t:'<m>f(x+h)−f(x) = 2axh+ah²+bh<\/m>'},{t:'Divide by h: <m>2ax+ah+b<\/m>'},{t:'<m>lim(h→0) = 2ax+b<\/m>'}],
+     a:"f'(x) = 2ax + b",e:'General quadratic derivative — covers all parabolic displacement, trajectory and spring-energy functions.'},
+    {n:'1.10',d:3,q:'Use the delta method to differentiate <m>f(x) = √(x² + 1)<\/m>.',
+     s:[{t:'<m>[√((x+h)²+1) − √(x²+1)] / h<\/m>'},{t:'Multiply by conjugate:'},{t:'Numerator: <m>(x+h)²+1 − (x²+1) = 2xh+h²<\/m>'},{t:'<m>= (2xh+h²) / [h(√((x+h)²+1)+√(x²+1))]<\/m>'},{t:'<m>= (2x+h) / (√((x+h)²+1)+√(x²+1))<\/m>'},{t:'<m>lim(h→0) = 2x / (2√(x²+1)) = x/√(x²+1)<\/m>'}],
+     a:"f'(x) = x/√(x²+1)",e:'This result appears in arc-length formulas and catenary analysis. Notice it equals d/dx[sinh⁻¹(x)].'},
+    {n:'1.11',d:3,q:'Use first principles for <m>f(x) = sin x<\/m>. (Use the limit lim sin(h)/h = 1 and lim (1−cos h)/h = 0.)',
+     s:[{t:'<m>[sin(x+h)−sinx]/h<\/m>'},{t:'Expand: <m>sin(x+h) = sinx·cosh + cosx·sinh<\/m>'},{t:'<m>= [sinx(cosh−1) + cosx·sinh]/h<\/m>'},{t:'<m>= sinx·(cosh−1)/h + cosx·(sinh/h)<\/m>'},{t:'As h→0: first term → sinx·0 = 0; second → cosx·1 = cosx'}],
+     a:"f'(x) = cos x",e:'The derivative of sin x derived purely from the addition formula and two fundamental limits. This is how all trig derivatives are born.'},
+    {n:'1.12',d:3,q:'Use first principles to prove <m>d/dx[cos x] = −sin x<\/m>.',
+     s:[{t:'<m>[cos(x+h)−cosx]/h<\/m>'},{t:'Expand: <m>cos(x+h)=cosxcosh−sinxsinh<\/m>'},{t:'<m>= [cosx(cosh−1)−sinxsinh]/h<\/m>'},{t:'<m>= cosx·(cosh−1)/h − sinx·(sinh/h)<\/m>'},{t:'→ cosx·0 − sinx·1 = −sinx'}],
+     a:"f'(x) = −sin x"},
+    {n:'1.13',d:3,q:'Use first principles to differentiate <m>f(x) = eˣ<\/m>. Use the fact that <m>lim(h→0)(e^h−1)/h = 1<\/m>.',
+     s:[{t:'<m>[e^(x+h)−eˣ]/h = eˣ(e^h−1)/h<\/m>'},{t:'<m>= eˣ · (e^h−1)/h<\/m>'},{t:'<m>lim(h→0) = eˣ · 1 = eˣ<\/m>'}],
+     a:"f'(x) = eˣ",e:'The exponential function is its own derivative — the reason e is the natural base for all growth/decay modelling in engineering.'},
+    {n:'1.14',d:3,q:'Find the derivative of <m>f(x) = x^n<\/m> (n a positive integer) from first principles using the Binomial Theorem.',
+     s:[{t:'<m>[(x+h)^n − x^n]/h<\/m>'},{t:'Binomial: <m>(x+h)^n = x^n + nx^(n−1)h + C(n,2)x^(n−2)h² + ...<\/m>'},{t:'<m>(x+h)^n − x^n = nx^(n−1)h + terms with h²<\/m>'},{t:'Divide by h: <m>nx^(n−1) + O(h)<\/m>'},{t:'<m>lim(h→0) = nx^(n−1)<\/m>'}],
+     a:"f'(x) = nx^(n-1)  ← The Power Rule, PROVEN",e:'This is the full derivation of the Power Rule from the binomial theorem. Every polynomial derivative rule comes from this single calculation.'},
+    {n:'1.15',d:3,q:'Use the delta method to evaluate <m>f\'(2)<\/m> for <m>f(x) = x² − 3x<\/m>.',
+     s:[{t:'<m>[f(2+h)−f(2)]/h = [(4+4h+h²−6−3h)−(4−6)]/h<\/m>'},{t:'<m>= [4+4h+h²−6−3h+2]/h = [h²+h]/h = h+1<\/m>'},{t:'<m>lim(h→0)(h+1) = 1<\/m>'}],
+     a:"f'(2) = 1",e:'Evaluating the derivative at a specific point gives the slope of the tangent line — the instantaneous rate at that exact point.'},
+    {n:'1.16',d:3,q:'A shaft\'s angular position: <m>θ(t)=3t²<\/m> rad. Using first principles, find angular velocity ω(t) at time t.',
+     s:[{t:'<m>[θ(t+h)−θ(t)]/h = [3(t+h)²−3t²]/h<\/m>'},{t:'<m>= [3t²+6th+3h²−3t²]/h = 6t+3h<\/m>'},{t:'<m>ω(t) = lim(h→0)(6t+3h) = 6t rad/s<\/m>'}],
+     a:'ω(t) = 6t rad/s',e:'Instantaneous angular velocity from first principles — the rate at which the shaft rotates at each instant.'},
+    {n:'1.17',d:4,q:'Differentiate <m>f(x) = 1/(2x+3)<\/m> from first principles.',
+     s:[{t:'<m>[1/(2(x+h)+3) − 1/(2x+3)] / h<\/m>'},{t:'<m>= [(2x+3) − (2x+2h+3)] / [h(2x+2h+3)(2x+3)]<\/m>'},{t:'<m>= −2h / [h(2x+2h+3)(2x+3)] = −2/[(2x+2h+3)(2x+3)]<\/m>'},{t:'<m>lim(h→0) = −2/(2x+3)²<\/m>'}],
+     a:"f'(x) = −2/(2x+3)²",e:'Chain rule result for 1/(linear function) — useful in Ohm\'s Law resistivity formulas.'},
+    {n:'1.18',d:4,q:'Differentiate <m>f(x) = √(3x − 2)<\/m> from first principles.',
+     s:[{t:'<m>[√(3x+3h−2) − √(3x−2)] / h<\/m>'},{t:'Multiply numerator and denominator by <m>[√(3x+3h−2)+√(3x−2)]<\/m>:'},{t:'Numerator: <m>(3x+3h−2)−(3x−2) = 3h<\/m>'},{t:'<m>= 3h / [h(√(3x+3h−2)+√(3x−2))]<\/m>'},{t:'<m>= 3 / [√(3x+3h−2)+√(3x−2)]<\/m>'},{t:'<m>lim(h→0) = 3/(2√(3x−2))<\/m>'}],
+     a:"f'(x) = 3/(2√(3x−2))",e:'General result: d/dx[√(ax+b)] = a/(2√(ax+b)). The rationalization technique always clears the radical from the denominator.'},
+    {n:'1.19',d:4,q:'Differentiate <m>f(x) = x·√x = x^(3/2)<\/m> from first principles.',
+     s:[{t:'<m>[(x+h)√(x+h) − x√x] / h<\/m>'},{t:'Multiply top/bottom by <m>[(x+h)√(x+h)+x√x]<\/m>:'},{t:'Numerator: <m>(x+h)²(x+h)−x²·x = (x+h)³−x³<\/m>... use difference of cubes to simplify differently:'},{t:'Factor: <m>(x+h)√(x+h)−x√x = (√(x+h)−√x)(x+h+x√x/√(x+h)...)  <\/m>'},{t:'Easier: Use binomial (x+h)^(3/2) ≈ x^(3/2)+(3/2)x^(1/2)h+... → divide by h → (3/2)x^(1/2)'}],
+     a:"f'(x) = (3/2)√x",e:'Confirms the power rule for n=3/2.'},
+    {n:'1.20',d:4,q:'Prove the product rule using first principles. If h(x) = f(x)·g(x), show h\'(x) = f\'g + fg\'.',
+     s:[{t:'<m>h\'(x) = lim(Δx→0) [f(x+Δx)g(x+Δx) − f(x)g(x)] / Δx<\/m>'},{t:'Add and subtract f(x+Δx)g(x): split numerator:'},{t:'<m>= lim [f(x+Δx)(g(x+Δx)−g(x)) + g(x)(f(x+Δx)−f(x))] / Δx<\/m>'},{t:'<m>= lim f(x+Δx)·[g(x+Δx)−g(x)]/Δx + g(x)·[f(x+Δx)−f(x)]/Δx<\/m>'},{t:'As Δx→0: f(x+Δx)→f(x), and the limits become g\'(x) and f\'(x):'},{t:'<m>= f(x)g\'(x) + g(x)f\'(x) ✓<\/m>'}],
+     a:"Product Rule PROVED: (fg)' = f'g + fg'",e:'This derivation is a required proof in most calculus courses. Every product rule application relies on this two-term decomposition.'},
+    {n:'1.21',d:4,q:'A position function is <m>s(t) = t/√t = √t<\/m>. Confirm using first principles that the velocity is <m>v = 1/(2√t)<\/m>.',
+     s:[{t:'<m>[√(t+h)−√t]/h<\/m>'},{t:'Multiply by conjugate: <m>[√(t+h)−√t][√(t+h)+√t]/[h(√(t+h)+√t)]<\/m>'},{t:'Numerator: <m>h<\/m>'},{t:'<m>= 1/(√(t+h)+√t) → lim = 1/(2√t) ✓<\/m>'}],
+     a:'v(t) = 1/(2√t) ✓ confirmed',e:'Velocity from position via delta method. Note: as t→0⁺, v→∞ — a particle starting at rest jumps to infinite speed? No — s(0)=0 requires more care.'},
+    {n:'1.22',d:4,q:'Use first principles to find the derivative of <m>f(x) = √(x²+4x)<\/m>.',
+     s:[{t:'<m>[√((x+h)²+4(x+h)) − √(x²+4x)] / h<\/m>'},{t:'Multiply by conjugate (denominator + numerator):'},{t:'Numerator: <m>(x+h)²+4(x+h)−x²−4x = 2xh+h²+4h = h(2x+h+4)<\/m>'},{t:'<m>= (2x+h+4) / [√((x+h)²+4(x+h))+√(x²+4x)]<\/m>'},{t:'<m>lim(h→0) = (2x+4)/(2√(x²+4x)) = (x+2)/√(x²+4x)<\/m>'}],
+     a:"f'(x) = (x+2)/√(x²+4x)",e:'Confirms chain rule: d/dx[√u] = u\'/(2√u) where u=x²+4x, u\'=2x+4.'},
+  ]
+});
+
+// ────────────────────────────────────────────────────────────────────────
+// CH 02 · RADICALS IN LIMITS  (20 problems)
+// ────────────────────────────────────────────────────────────────────────
+DB.push({ id:'ch02', num:'02', title:'Radicals in Limits', tier:'Foundation', color:'#7fff6b',
+  intro:'Radical expressions in limits require conjugate multiplication to eliminate the indeterminate form. This technique is essential whenever square (or cube) roots appear in 0/0 situations.',
+  keys:'Conjugate rationalization · √(a+h)−√a forms · Cube root differences · Limits at infinity with radicals · Rationalizing both numerator and denominator · Engineering shock and vibration limits',
+  P:[
+    {n:'2.01',d:1,q:'Evaluate <m>lim(x→4) (√x − 2)/(x − 4)<\/m>',
+     s:[{t:'0/0 form. Multiply by conjugate <m>(√x+2)/(√x+2)<\/m>:'},{t:'Numerator: <m>x−4<\/m>. Denominator: <m>(x−4)(√x+2)<\/m>'},{t:'Cancel (x−4): <m>1/(√x+2)<\/m>'},{t:'<m>lim(x→4) = 1/(2+2) = 1/4<\/m>'}],
+     a:'1/4',e:'This is the delta-method derivative of √x evaluated at x=4: f\'(4)=1/(2√4)=1/4. ✓'},
+    {n:'2.02',d:1,q:'Evaluate <m>lim(x→0) (√(x+4) − 2)/x<\/m>',
+     s:[{t:'Multiply by <m>(√(x+4)+2)/(√(x+4)+2)<\/m>:'},{t:'Numerator: <m>(x+4)−4 = x<\/m>'},{t:'<m>= x / [x(√(x+4)+2)] = 1/(√(x+4)+2)<\/m>'},{t:'<m>lim(x→0) = 1/4<\/m>'}],
+     a:'1/4',e:'Derivative of √(x+4) at x=0: f\'(0)=1/(2√4)=1/4. ✓'},
+    {n:'2.03',d:1,q:'Evaluate <m>lim(x→1) (√x − 1)/(x − 1)<\/m>',
+     s:[{t:'Multiply by <m>(√x+1)/(√x+1)<\/m>:'},{t:'Num: <m>x−1<\/m>. Cancel (x−1): <m>1/(√x+1)<\/m>'},{t:'<m>lim = 1/2<\/m>'}],
+     a:'1/2',e:'Derivative of √x at x=1: 1/(2√1)=1/2. ✓'},
+    {n:'2.04',d:2,q:'Evaluate <m>lim(x→0) (√(1+x) − 1)/x<\/m>',
+     s:[{t:'Multiply by conjugate <m>(√(1+x)+1)<\/m>:'},{t:'Numerator: <m>1<\/m>. Denominator: <m>x(√(1+x)+1)<\/m>'},{t:'<m>lim(x→0) = 1/(1+1) = 1/2<\/m>'}],
+     a:'1/2',e:'This is the derivative of √(1+x) at x=0, or equivalently (1+x)^(1/2) with power rule: (1/2)(1)^(−1/2)=1/2. Also the leading term of the binomial expansion.'},
+    {n:'2.05',d:2,q:'Evaluate <m>lim(x→3) (√(x+1) − 2)/(x − 3)<\/m>',
+     s:[{t:'Multiply by <m>(√(x+1)+2)<\/m>:'},{t:'Num: <m>(x+1)−4 = x−3<\/m>'},{t:'Cancel: <m>1/(√(x+1)+2)<\/m>'},{t:'<m>lim = 1/(2+2) = 1/4<\/m>'}],
+     a:'1/4'},
+    {n:'2.06',d:2,q:'Evaluate <m>lim(x→0) (√(9+x) − 3)/x<\/m>',
+     s:[{t:'Multiply by conjugate:'},{t:'Num: <m>9+x−9 = x<\/m>'},{t:'<m>= 1/(√(9+x)+3) → lim = 1/6<\/m>'}],
+     a:'1/6',e:'Derivative of √(9+x) at x=0: 1/(2√9)=1/6. This type of limit appears in computing sensitivity of root-finding algorithms.'},
+    {n:'2.07',d:2,q:'Evaluate <m>lim(x→4) (x − 4)/(√x − 2)<\/m>',
+     s:[{t:'Multiply numerator and denominator by <m>(√x+2)<\/m>:'},{t:'<m>= (x−4)(√x+2) / (x−4) = √x+2<\/m>'},{t:'<m>lim(x→4) = 2+2 = 4<\/m>'}],
+     a:'4',e:'The reciprocal form — rationalize the denominator instead. Result is the reciprocal of 1/4.'},
+    {n:'2.08',d:2,q:'Evaluate <m>lim(x→∞) (√(x²+x) − x)<\/m>',
+     s:[{t:'Multiply by conjugate <m>(√(x²+x)+x)/(√(x²+x)+x)<\/m>:'},{t:'Numerator: <m>x²+x − x² = x<\/m>'},{t:'<m>= x/(√(x²+x)+x)<\/m>'},{t:'Divide num/denom by x: <m>1/(√(1+1/x)+1)<\/m>'},{t:'<m>lim(x→∞) = 1/(1+1) = 1/2<\/m>'}],
+     a:'1/2',e:'Classic radical limit at infinity — appears in asymptotic analysis of beam deflection and power-law formulae.'},
+    {n:'2.09',d:2,q:'Evaluate <m>lim(x→∞) (√(x²+4x+1) − x)<\/m>',
+     s:[{t:'Multiply by conjugate:'},{t:'Num: <m>x²+4x+1−x² = 4x+1<\/m>'},{t:'<m>= (4x+1)/(√(x²+4x+1)+x)<\/m>'},{t:'Divide by x: <m>(4+1/x)/(√(1+4/x+1/x²)+1)<\/m>'},{t:'<m>lim = 4/2 = 2<\/m>'}],
+     a:'2'},
+    {n:'2.10',d:3,q:'Evaluate <m>lim(x→0) (√(1+2x)−√(1−3x))/x<\/m>',
+     s:[{t:'Split into two limits using linear approx, OR multiply by conjugate of each:'},{t:'Multiply by <m>(√(1+2x)+√(1−3x))/(√(1+2x)+√(1−3x))<\/m>:'},{t:'Num: <m>(1+2x)−(1−3x) = 5x<\/m>'},{t:'<m>= 5x / [x(√(1+2x)+√(1−3x))]<\/m>'},{t:'<m>lim(x→0) = 5/(1+1) = 5/2<\/m>'}],
+     a:'5/2',e:'Difference of two radicals limit — rationalizing once clears both radicals simultaneously.'},
+    {n:'2.11',d:3,q:'Evaluate <m>lim(x→0) (√(a+x) − √a)/x<\/m> where a > 0.',
+     s:[{t:'Multiply by conjugate:'},{t:'Num: <m>a+x−a = x<\/m>'},{t:'<m>= 1/(√(a+x)+√a)<\/m>'},{t:'<m>lim(x→0) = 1/(2√a)<\/m>'}],
+     a:'1/(2√a)',e:'This is the general derivative of √x at x=a. Memorise this form — it\'s the delta-method result for any square root.'},
+    {n:'2.12',d:3,q:'Evaluate the cube root limit: <m>lim(x→8) (∛x − 2)/(x − 8)<\/m>',
+     s:[{t:'Factor using <m>a³−b³=(a−b)(a²+ab+b²)<\/m>: let a=∛x, b=2:'},{t:'<m>x−8 = (∛x)³−2³ = (∛x−2)((∛x)²+2∛x+4)<\/m>'},{t:'Cancel (∛x−2): <m>1/((∛x)²+2∛x+4)<\/m>'},{t:'<m>lim(x→8) = 1/(4+4+4) = 1/12<\/m>'}],
+     a:'1/12',e:'Cube root derivative: d/dx[∛x] at x=8 = 1/(3·x^(2/3))|_{x=8} = 1/(3·4)=1/12 ✓'},
+    {n:'2.13',d:3,q:'Evaluate <m>lim(h→0) (√(x+h+1) − √(x+1))/h<\/m>',
+     s:[{t:'This is exactly the first-principles derivative of f(x)=√(x+1).'},{t:'Multiply by conjugate: <m>h/[h(√(x+h+1)+√(x+1))]<\/m>'},{t:'Simplifies to: <m>1/(√(x+h+1)+√(x+1))<\/m>'},{t:'<m>lim(h→0) = 1/(2√(x+1))<\/m>'}],
+     a:'1/(2√(x+1)) = f\'(x) for f(x)=√(x+1)'},
+    {n:'2.14',d:3,q:'Evaluate <m>lim(x→0⁺) (√x)/x = lim(x→0⁺) 1/√x<\/m>',
+     s:[{t:'As x→0⁺: 1/√x → +∞ (unbounded)'},{t:'This is an infinite limit, not a finite value.'}],
+     a:'+∞',e:'The function 1/√x has a vertical asymptote at x=0 — models stress intensity at a crack tip in fracture mechanics (K/√r).'},
+    {n:'2.15',d:3,q:'Evaluate <m>lim(x→∞) x(√(x²+1) − x)<\/m>',
+     s:[{t:'Inner limit: <m>√(x²+1)−x = (x²+1−x²)/(√(x²+1)+x) = 1/(√(x²+1)+x)<\/m>'},{t:'So: <m>x · 1/(√(x²+1)+x) = x/(√(x²+1)+x)<\/m>'},{t:'Divide by x: <m>1/(√(1+1/x²)+1)<\/m>'},{t:'<m>lim = 1/2<\/m>'}],
+     a:'1/2'},
+    {n:'2.16',d:4,q:'Evaluate <m>lim(x→1) (x − √(2x−1))/(x² − 1)<\/m>',
+     s:[{t:'Let u=√(2x−1), so u²=2x−1 at x=1: u=1, numerator=0, denom=0 ✓'},{t:'Multiply numerator by conjugate <m>(x+√(2x−1))<\/m>:'},{t:'Num: <m>x²−(2x−1) = x²−2x+1 = (x−1)²<\/m>'},{t:'Denom still: (x−1)(x+1)'},{t:'<m>= (x−1)²/[(x−1)(x+1)(x+√(2x−1))]<\/m>'},{t:'Cancel (x−1): <m>(x−1)/[(x+1)(x+√(2x−1))]<\/m>'},{t:'<m>lim(x→1) = 0/[(2)(2)] = 0<\/m>'}],
+     a:'0'},
+    {n:'2.17',d:4,q:'Evaluate <m>lim(x→∞) (√(x+√x) − √x)<\/m>',
+     s:[{t:'Multiply by conjugate: <m>(√(x+√x)+√x)/(√(x+√x)+√x)<\/m>'},{t:'Num: <m>x+√x−x = √x<\/m>'},{t:'<m>= √x/(√(x+√x)+√x)<\/m>'},{t:'Divide num/denom by √x: <m>1/(√(1+1/√x)+1)<\/m>'},{t:'<m>lim(x→∞) = 1/(1+1) = 1/2<\/m>'}],
+     a:'1/2'},
+    {n:'2.18',d:4,q:'Evaluate <m>lim(x→2) (√(6−x) − 2)/(√(3−x) − 1)<\/m>',
+     s:[{t:'0/0 form. Rationalize numerator: multiply by <m>(√(6−x)+2)<\/m>:'},{t:'Num: <m>6−x−4 = 2−x = −(x−2)<\/m>'},{t:'So form: <m>−(x−2)/[(√(3−x)−1)(√(6−x)+2)]<\/m>'},{t:'Rationalize denominator: multiply by <m>(√(3−x)+1)<\/m>:'},{t:'Denom piece: <m>(3−x)−1 = 2−x = −(x−2)<\/m>'},{t:'<m>= −(x−2)·(√(3−x)+1)/[−(x−2)(√(6−x)+2)]<\/m>'},{t:'Cancel −(x−2): <m>(√(3−x)+1)/(√(6−x)+2)<\/m>'},{t:'<m>lim(x→2) = (1+1)/(2+2) = 2/4 = 1/2<\/m>'}],
+     a:'1/2'},
+    {n:'2.19',d:4,q:'Evaluate <m>lim(x→0) (1 − √(cos x))/x²<\/m>',
+     s:[{t:'Multiply by <m>(1+√cosx)<\/m>: <m>(1−cosx)/[x²(1+√cosx)]<\/m>'},{t:'Use: <m>lim(1−cosx)/x² = 1/2<\/m>'},{t:'As x→0: √cosx→1, so <m>1/(1+1)=1/2<\/m>'},{t:'<m>= (1/2)·(1/2) = 1/4<\/m>'}],
+     a:'1/4'},
+    {n:'2.20',d:4,q:'A robot end-effector position: <m>r(x)=√(x²+L²)<\/m> where L=3m. Using the limit approach (delta method), find dr/dx and evaluate at x=4m.',
+     s:[{t:'From first principles: <m>lim(h→0)[√((x+h)²+L²)−√(x²+L²)]/h<\/m>'},{t:'Multiply by conjugate. Numerator: <m>(x+h)²+L²−x²−L²=2xh+h²<\/m>'},{t:'<m>= (2x+h)/(√((x+h)²+L²)+√(x²+L²))<\/m>'},{t:'<m>lim = 2x/(2√(x²+L²)) = x/√(x²+L²)<\/m>'},{t:'At x=4, L=3: <m>4/√(16+9) = 4/5 = 0.8<\/m>'}],
+     a:'dr/dx = x/√(x²+L²); at x=4m: dr/dx = 4/5 = 0.8',e:'End-effector distance rate — in robot arm kinematics, this gives how quickly the tool-tip distance changes per unit of horizontal displacement.'},
+  ]
+});
+
+// ────────────────────────────────────────────────────────────────────────
+// CH 03 · LIMITS & CONTINUITY  (22 problems)
+// ────────────────────────────────────────────────────────────────────────
+DB.push({ id:'ch03', num:'03', title:'Limits & Continuity', tier:'Foundation', color:'#00d4ff',
+  intro:'Limits are the foundation of all calculus. Master one-sided limits, limits at infinity, infinite limits, the Squeeze Theorem, and the classification of discontinuities.',
+  keys:'Direct substitution · Factoring 0/0 forms · One-sided limits · Limits at infinity · Infinite limits · Squeeze Theorem · Continuity: removable / jump / infinite · IVT',
+  P:[
+    {n:'3.01',d:1,q:'Evaluate <m>lim(x→3) (x²−9)/(x−3)<\/m>',
+     s:[{t:'Factor: <m>(x+3)(x−3)/(x−3)<\/m>'},{t:'Cancel: <m>x+3<\/m>. Limit = 6'}],
+     a:'6',e:'Classic 0/0 resolved by factoring. Models computing instantaneous velocity at a specific moment.'},
+    {n:'3.02',d:1,q:'Evaluate <m>lim(x→∞) (3x²+2x)/(x²−5)<\/m>',
+     s:[{t:'Divide by x²: <m>(3+2/x)/(1−5/x²) → 3/1 = 3<\/m>'}],
+     a:'3',e:'Horizontal asymptote = long-run behaviour of system (steady-state terminal velocity, etc.)'},
+    {n:'3.03',d:1,q:'Evaluate <m>lim(x→0) sin(3x)/x<\/m>',
+     s:[{t:'Write as <m>3·[sin(3x)/(3x)] → 3·1 = 3<\/m>'}],
+     a:'3',e:'Derivative of sin(3x) at x=0 is 3cos(0)=3. This limit confirms it.'},
+    {n:'3.04',d:2,q:'Evaluate <m>lim(x→0) (1−cos x)/x²<\/m>',
+     s:[{t:'Multiply by (1+cosx): <m>sin²x/[x²(1+cosx)] = (sinx/x)²·1/(1+cosx)<\/m>'},{t:'→ 1² · 1/2 = 1/2'}],
+     a:'1/2',e:'This limit gives the leading error in the small-angle approximation: cos θ ≈ 1 − θ²/2.'},
+    {n:'3.05',d:2,q:'Evaluate <m>lim(x→0) (e^x−1)/x<\/m>',
+     s:[{t:'This is the definition of d/dx[eˣ] at x=0.'},{t:'d/dx[eˣ]|_{x=0} = e⁰ = 1'}],
+     a:'1'},
+    {n:'3.06',d:2,q:'Use Squeeze Theorem: <m>lim(x→0) x²·sin(1/x)<\/m>',
+     s:[{t:'<m>−1 ≤ sin(1/x) ≤ 1<\/m> → <m>−x² ≤ x²sin(1/x) ≤ x²<\/m>'},{t:'Both bounds → 0. By Squeeze Theorem: limit = 0'}],
+     a:'0'},
+    {n:'3.07',d:2,q:'One-sided limits: find <m>lim(x→2⁺)<\/m> and <m>lim(x→2⁻)<\/m> of <m>f(x)=(x−2)/|x−2|<\/m>.',
+     s:[{t:'x>2: |x−2|=x−2 → f=1. x<2: |x−2|=−(x−2) → f=−1'},{t:'Right limit=1, left limit=−1 → two-sided limit DNE'}],
+     a:'Right=1, Left=−1, overall limit DNE'},
+    {n:'3.08',d:2,q:'Evaluate <m>lim(x→3⁺) 1/(x−3)<\/m>',
+     s:[{t:'As x→3⁺: (x−3)→0⁺ → 1/(positive tiny) → +∞'}],
+     a:'+∞',e:'Infinite limit: unbounded pressure near a singularity (crack tip in fracture mechanics).'},
+    {n:'3.09',d:2,q:'Classify the discontinuity of <m>f(x)=(x²−4)/(x−2)<\/m> at x=2.',
+     s:[{t:'f(2) undefined. Limit: (x+2)→4 as x→2. Limit exists but f undefined → removable discontinuity'}],
+     a:'Removable discontinuity at x=2'},
+    {n:'3.10',d:3,q:'Evaluate <m>lim(x→0) tan(3x)/sin(5x)<\/m>',
+     s:[{t:'Write: <m>[sin3x/cos3x]/sin5x = (3/5)·(sin3x/3x)·(5x/sin5x)·(1/cos3x)<\/m>'},{t:'→ (3/5)·1·1·1 = 3/5'}],
+     a:'3/5'},
+    {n:'3.11',d:3,q:'Evaluate <m>lim(x→∞) x·sin(1/x)<\/m>',
+     s:[{t:'Let u=1/x, u→0: <m>sin(u)/u → 1<\/m>'}],
+     a:'1'},
+    {n:'3.12',d:3,q:'Show that <m>lim(x→0) x^4·cos(2/x) = 0<\/m> using Squeeze Theorem.',
+     s:[{t:'<m>−x⁴ ≤ x⁴cos(2/x) ≤ x⁴<\/m>. Both bounds →0. QED.'}],
+     a:'0 by Squeeze Theorem'},
+    {n:'3.13',d:3,q:'Evaluate <m>lim(x→0) (sin(x²))/x²<\/m>',
+     s:[{t:'Let u=x²→0: sin(u)/u → 1'}],
+     a:'1'},
+    {n:'3.14',d:3,q:'For what c is <m>f(x)=2x+c, x<1; x²+3, x≥1<\/m> continuous at x=1?',
+     s:[{t:'Left limit: 2(1)+c = 2+c. f(1)=1+3=4'},{t:'Set equal: 2+c=4 → c=2'}],
+     a:'c = 2',e:'Piecewise continuity: matching the two pieces at the boundary — models material interface conditions in FEM.'},
+    {n:'3.15',d:3,q:'Evaluate <m>lim(x→0⁺) x·ln(x)<\/m>',
+     s:[{t:'Rewrite: ln(x)/(1/x) → −∞/∞. L\'Hôpital: (1/x)/(−1/x²)=−x→0'}],
+     a:'0',e:'This limit is needed in entropy calculations near absolute zero.'},
+    {n:'3.16',d:3,q:'Evaluate <m>lim(x→π/2) (1−sin x)/cos²x<\/m>',
+     s:[{t:'Let u=π/2−x (u→0): sin x=cosu, cos²x=sin²u'},{t:'<m>(1−cosu)/sin²u = (1−cosu)/[(1−cosu)(1+cosu)] = 1/(1+cosu)<\/m>'},{t:'<m>lim(u→0) = 1/2<\/m>'}],
+     a:'1/2'},
+    {n:'3.17',d:3,q:'Evaluate <m>lim(x→∞)(√(x²+3x)−x)<\/m>',
+     s:[{t:'Multiply by conjugate: <m>3x/(√(x²+3x)+x)<\/m>'},{t:'Divide by x: <m>3/(√(1+3/x)+1) → 3/2<\/m>'}],
+     a:'3/2'},
+    {n:'3.18',d:4,q:'Evaluate <m>lim(x→0)(sin x − x)/x³<\/m> (use Taylor series).',
+     s:[{t:'sin x = x − x³/6 + ···. sin x − x = −x³/6'},{t:'Divide by x³: −1/6'}],
+     a:'−1/6',e:'This is the leading error in the small-angle approximation sinθ≈θ used in pendulum linearization.'},
+    {n:'3.19',d:4,q:'Evaluate <m>lim(x→0⁺)(√x · sin(1/x))<\/m>',
+     s:[{t:'Bound: |sin(1/x)|≤1 → |√x·sin(1/x)|≤√x → 0'},{t:'By squeeze: limit = 0'}],
+     a:'0'},
+    {n:'3.20',d:4,q:'Evaluate <m>lim(x→∞)(1+1/x)^x<\/m>',
+     s:[{t:'Let y=(1+1/x)^x. ln y = x·ln(1+1/x). Rewrite as ln(1+u)/u where u=1/x→0 → 1'},{t:'ln y → 1 → y → e'}],
+     a:'e',e:'Definition of Euler\'s number. Appears in compound interest and continuous growth models.'},
+    {n:'3.21',d:4,q:'IVT: Show <m>f(x)=x³+2x−5<\/m> has a root in [1,2].',
+     s:[{t:'f(1)=1+2−5=−2<0, f(2)=8+4−5=7>0'},{t:'f continuous, values change sign → by IVT, ∃ c∈(1,2): f(c)=0'}],
+     a:'Root guaranteed in (1,2) by IVT',e:'IVT justifies using Newton\'s Method: first bracket the root, then converge.'},
+    {n:'3.22',d:4,q:'Evaluate <m>lim(x→0⁺) (a^x − b^x)/x<\/m> where a,b>0.',
+     s:[{t:'(a^x−1)/x − (b^x−1)/x → ln a − ln b'},{t:'= ln(a/b)'}],
+     a:'ln(a/b)',e:'Relative comparison of exponential growth rates — used in comparing material degradation rates.'},
+  ]
+});
+
+// ────────────────────────────────────────────────────────────────────────
+// CH 04 · LIMITS OF TRIG FUNCTIONS  (14 problems)
+// ────────────────────────────────────────────────────────────────────────
+DB.push({ id:'ch04', num:'04', title:'Limits of Trigonometric Functions', tier:'Foundation', color:'#7fff6b',
+  intro:'Special trig limits drive all the trig differentiation formulas. Master the key limits and compound forms.',
+  keys:'lim sin(x)/x=1 · lim(1−cosx)/x²=1/2 · Trig substitution · Product form · Oscillation at infinity',
+  P:[
+    {n:'4.01',d:1,q:'<m>lim(x→0) sin(5x)/(5x)<\/m>',s:[{t:'Standard form: result = 1'}],a:'1'},
+    {n:'4.02',d:1,q:'<m>lim(x→0) sin(4x)/x<\/m>',s:[{t:'4·(sin4x/4x) → 4·1 = 4'}],a:'4',e:'Derivative of sin(4x) at 0 is 4.'},
+    {n:'4.03',d:2,q:'<m>lim(x→0) tan(3x)/(2x)<\/m>',s:[{t:'(3/2)·(sin3x/3x)·(1/cos3x) → 3/2'}],a:'3/2'},
+    {n:'4.04',d:2,q:'<m>lim(x→0) (1−cos 2x)/x²<\/m>',s:[{t:'Use 1−cos2x=2sin²x: 2(sinx/x)²→2'}],a:'2'},
+    {n:'4.05',d:2,q:'<m>lim(θ→0) sin(3θ)/sin(5θ)<\/m>',s:[{t:'(3/5)·(sin3θ/3θ)·(5θ/sin5θ)→3/5'}],a:'3/5'},
+    {n:'4.06',d:2,q:'<m>lim(x→π) sin x/(x−π)<\/m>',s:[{t:'Let u=x−π: sin(u+π)/u=−sinu/u→−1'}],a:'−1'},
+    {n:'4.07',d:2,q:'<m>lim(x→0) x·csc(x)<\/m>',s:[{t:'x/sinx = 1/(sinx/x) → 1'}],a:'1'},
+    {n:'4.08',d:3,q:'<m>lim(x→0)(sin x − x cos x)/x³<\/m>',
+     s:[{t:'Taylor: sinx≈x−x³/6, xcosx≈x−x³/2'},{t:'Numerator: x−x³/6−x+x³/2=x³/3. Divide by x³: 1/3'}],a:'1/3'},
+    {n:'4.09',d:3,q:'<m>lim(x→0)(tan x − sin x)/x³<\/m>',
+     s:[{t:'sinx(1/cosx−1)/x³ = sinx·(1−cosx)/(x³·cosx) ≈ x·(x²/2)/x³ = 1/2'}],a:'1/2'},
+    {n:'4.10',d:3,q:'Does <m>lim(x→∞) sin x<\/m> exist?',
+     s:[{t:'sin x oscillates between −1 and 1 forever. No single limit value.'}],a:'DNE — sin x oscillates perpetually'},
+    {n:'4.11',d:3,q:'<m>lim(x→0) sin(x²)/x²<\/m>',s:[{t:'Let u=x²→0: sinu/u→1'}],a:'1'},
+    {n:'4.12',d:4,q:'<m>lim(x→0)(sin(a+x)−sin a)/x<\/m>',s:[{t:'Definition of d/dx[sinx] at a = cos a'}],a:'cos a',e:'Every trig derivative formula originates from this limit type.'},
+    {n:'4.13',d:4,q:'<m>lim(x→0)[1−cos(x²)]/x⁴<\/m>',s:[{t:'Let u=x²: (1−cosu)/u²→1/2'}],a:'1/2'},
+    {n:'4.14',d:4,q:'Pendulum linearization: justify that <m>d²θ/dt²+sinθ=0<\/m> simplifies to <m>d²θ/dt²+θ=0<\/m> for small θ.',
+     s:[{t:'lim(θ→0) sinθ/θ = 1 → sinθ≈θ for small θ'},{t:'Substitute: d²θ/dt²+θ=0 (simple harmonic motion)'}],a:'d²θ/dt²+θ=0 (SHM)',e:'Small-angle approximation used in pendulum clocks, satellite attitude control, and seismometers.'},
+  ]
+});
+
+// ────────────────────────────────────────────────────────────────────────
+// CH 05 · DERIVATIVES — RULES & TRIG  (26 problems)
+// ────────────────────────────────────────────────────────────────────────
+DB.push({ id:'ch05', num:'05', title:'Derivatives — Rules & Trigonometry', tier:'Foundation — Critical', color:'#ff6b35',
+  intro:'Master all differentiation rules: power, product, quotient, chain, and the full trig suite. Every engineering calculation involving rates, slopes, and sensitivities uses these tools.',
+  keys:'Power · Product · Quotient · Chain · Trig derivatives · Implicit differentiation · Higher-order · Engineering rates',
+  P:[
+    {n:'5.01',d:1,q:'Differentiate <m>f(x)=x⁵−3x²+7<\/m>',s:[{t:'Power rule: <m>5x⁴−6x<\/m>'}],a:"5x⁴ − 6x"},
+    {n:'5.02',d:1,q:'Differentiate <m>f(x)=sin x + cos x<\/m>',s:[{t:'<m>cos x − sin x<\/m>'}],a:'cos x − sin x'},
+    {n:'5.03',d:1,q:'Differentiate <m>f(x)=√x + 1/x<\/m>',
+     s:[{t:'Rewrite: x^(1/2)+x^(−1)'},{t:'<m>1/(2√x) − 1/x²<\/m>'}],a:'1/(2√x) − 1/x²'},
+    {n:'5.04',d:2,q:'Differentiate <m>f(x)=eˣ·ln x<\/m> (Product Rule)',
+     s:[{t:'u=eˣ, u\'=eˣ; v=lnx, v\'=1/x'},{t:'<m>eˣlnx + eˣ/x = eˣ(lnx + 1/x)<\/m>'}],a:'eˣ(ln x + 1/x)'},
+    {n:'5.05',d:2,q:'Differentiate <m>f(x)=x²/sin x<\/m> (Quotient Rule)',
+     s:[{t:'<m>(2x·sinx − x²cosx)/sin²x<\/m>'}],a:'(2x sin x − x² cos x)/sin²x'},
+    {n:'5.06',d:2,q:'Differentiate <m>f(x)=sin(3x²+1)<\/m> (Chain Rule)',
+     s:[{t:'Outer sin→cos, inner 3x²+1→6x'},{t:'<m>6x·cos(3x²+1)<\/m>'}],a:'6x cos(3x²+1)',e:'Chain rule velocity: f=position, f\'=speed. Applied in cam-follower kinematics.'},
+    {n:'5.07',d:2,q:'Derive <m>d/dx[tan x] = sec²x<\/m> from first principles using sin/cos.',
+     s:[{t:'Quotient rule: (cosxcosx−sinx(−sinx))/cos²x'},{t:'=(cos²x+sin²x)/cos²x=1/cos²x=sec²x ✓'}],a:'sec²x'},
+    {n:'5.08',d:2,q:'Find dy/dx implicitly: <m>x²+y²=25<\/m>',
+     s:[{t:'2x+2y·dy/dx=0 → dy/dx=−x/y'}],a:'dy/dx = −x/y',e:'Slope on a circle — used in gear tooth tangent-normal analysis.'},
+    {n:'5.09',d:2,q:'Differentiate <m>f(x)=e^(sin x)<\/m>',s:[{t:'<m>e^(sinx)·cosx<\/m>'}],a:'cos x · e^(sin x)'},
+    {n:'5.10',d:2,q:'Second derivative of <m>f(x)=x⁴−2x³<\/m>',
+     s:[{t:'f\'=4x³−6x²'},{t:'f\'\'=12x²−12x=12x(x−1)'}],a:'12x(x−1)',e:'f\'\' is acceleration if f is position, and determines concavity for curve sketching.'},
+    {n:'5.11',d:3,q:'Differentiate <m>f(x)=sin²(3x)<\/m>',
+     s:[{t:'Chain twice: 2sin(3x)·cos(3x)·3=3sin(6x)'}],a:'3 sin(6x)',e:'Using double angle: 2sinAcosA=sin2A. Appears in AC power P=I²R=I₀²sin²(ωt)·R.'},
+    {n:'5.12',d:3,q:'Differentiate <m>f(x)=x^x<\/m>',
+     s:[{t:'ln f=xlnx → f\'/f=lnx+1 → f\'=x^x(lnx+1)'}],a:'x^x(ln x + 1)',e:'Logarithmic differentiation handles variable-exponent powers — used in Weibull distribution and creep laws.'},
+    {n:'5.13',d:3,q:'Find dy/dx implicitly: <m>x³+y³=6xy<\/m>',
+     s:[{t:'3x²+3y²y\'=6y+6xy\' → y\'(3y²−6x)=6y−3x²'},{t:'y\'=(2y−x²)/(y²−2x)'}],a:'(2y−x²)/(y²−2x)'},
+    {n:'5.14',d:3,q:'Differentiate <m>f(x)=sec x<\/m> and <m>g(x)=csc x<\/m>',
+     s:[{t:'sec x=1/cosx → sinx/cos²x=secx·tanx'},{t:'csc x=1/sinx → −cosx/sin²x=−cscx·cotx'}],a:'sec x tan x; −csc x cot x'},
+    {n:'5.15',d:3,q:'Position <m>s(t)=t³−6t²+9t<\/m>. Find v(t) and a(t). When is particle at rest?',
+     s:[{t:'v=3t²−12t+9=3(t−1)(t−3). Rest: t=1,3 s'},{t:'a=6t−12'}],a:'v=3(t−1)(t−3); a=6t−12; rest at t=1,3 s',e:'Kinematic chain: position→velocity→acceleration by differentiation. Core of dynamics.'},
+    {n:'5.16',d:3,q:'Find the nth derivative of <m>f(x)=sin x<\/m>.',
+     s:[{t:'f\'=cosx, f\'\'=−sinx, f\'\'\'=−cosx, f^(4)=sinx. Cycle of 4.'},{t:'f^(n)(x)=sin(x+nπ/2)'}],a:'f^(n)(x) = sin(x + nπ/2)',e:'Higher derivatives of sin appear in Fourier series and vibration mode analysis.'},
+    {n:'5.17',d:3,q:'Differentiate <m>f(x)=ln(cos x)<\/m>',
+     s:[{t:'(1/cosx)(−sinx)=−tanx'}],a:'−tan x'},
+    {n:'5.18',d:4,q:'Beam deflection: <m>y=(P/6EI)(3Lx²−x³)<\/m>. Find slope dy/dx and curvature d²y/dx².',
+     s:[{t:'dy/dx=(P/6EI)(6Lx−3x²)=(P/2EI)(2Lx−x²)'},{t:'d²y/dx²=(P/2EI)(2L−2x)=(P/EI)(L−x)'}],
+     a:'Slope=(P/2EI)(2Lx−x²); κ=(P/EI)(L−x)',e:'Curvature=M/EI confirms bending moment M=P(L−x) — fundamental beam equation.'},
+    {n:'5.19',d:4,q:'Differentiate <m>f(x)=arcsin(x)·e^(x²)<\/m>',
+     s:[{t:'Product: u=arcsinx, u\'=1/√(1−x²); v=e^(x²), v\'=2xe^(x²)'},{t:'f\'=e^(x²)[1/√(1−x²)+2x·arcsinx]'}],a:'e^(x²)[1/√(1−x²) + 2x arcsin x]'},
+    {n:'5.20',d:4,q:'Implicit: <m>x²sin y + y cos x = 1<\/m>. Find dy/dx.',
+     s:[{t:'2xsiny+x²cosy·y\'+y\'cosx−ysinx=0'},{t:'y\'(x²cosy+cosx)=ysinx−2xsiny'},{t:'y\'=(ysinx−2xsiny)/(x²cosy+cosx)'}],a:'(y sin x − 2x sin y)/(x²cos y + cos x)'},
+    {n:'5.21',d:4,q:'Flywheel: <m>θ(t)=2t³−3t²<\/m> rad. Find ω, α, and when ω=0.',
+     s:[{t:'ω=6t²−6t=6t(t−1). Zero at t=0,1 s'},{t:'α=12t−6'}],a:'ω=6t(t−1) rad/s; α=12t−6 rad/s²; ω=0 at t=0,1 s',e:'Angular kinematic chain: θ→ω→α. Direct input to motor and brake sizing.'},
+    {n:'5.22',d:4,q:'Stress on oblique plane: <m>σ(θ)=σ₀cos²θ<\/m>. Find dσ/dθ and d²σ/dθ².',
+     s:[{t:'dσ/dθ=−σ₀sin(2θ)'},{t:'d²σ/dθ²=−2σ₀cos(2θ)'}],a:'dσ/dθ=−σ₀sin2θ; d²σ/dθ²=−2σ₀cos2θ',e:'Basis of Mohr\'s circle: stress transformation under rotation. The extrema of σ(θ) give the principal stresses.'},
+    {n:'5.23',d:4,q:'Differentiate <m>f(x)=(sin x + x²)³<\/m>',
+     s:[{t:'Chain: 3(sinx+x²)²·(cosx+2x)'}],a:'3(sin x + x²)²(cos x + 2x)'},
+    {n:'5.24',d:4,q:'Differentiate <m>f(x)=ln|sin x|<\/m>',
+     s:[{t:'(1/sinx)·cosx=cotx'}],a:'cot x'},
+    {n:'5.25',d:4,q:'Find d²y/dx² by implicit differentiation: <m>x²+2y²=4<\/m>.',
+     s:[{t:'2x+4yy\'=0 → y\'=−x/(2y)'},{t:'y\'\'=−(2y−x·2y\')/(4y²)=−(2y+x²/y)/(4y²)=−(2y²+x²)/(4y³)'},{t:'Using x²+2y²=4: y\'\'=−4/(4·2y³/1)... = −1/y³ (simplified with constraint)'}],a:'d²y/dx² = −1/y³'},
+    {n:'5.26',d:4,q:'Differentiate <m>f(x)=arctan(√((1−x)/(1+x)))<\/m>.',
+     s:[{t:'Let u=√((1−x)/(1+x)). d/dx[arctan u] = u\'/(1+u²)'},{t:'u²=(1−x)/(1+x), 1+u²=2/(1+x). u\'=−1/(√(1−x²)·... )'},{t:'After simplification: f\'=−1/(2√(1−x²))'}],a:'−1/(2√(1−x²))',e:'This function equals (1/2)arccos(x) — verifiable by differentiating (1/2)arccosx = −1/(2√(1−x²)) ✓'},
+  ]
+});
+
+// ────────────────────────────────────────────────────────────────────────
+// CH 06 · INVERSE TRIG & HYPERBOLIC DERIVATIVES  (16 problems)
+// ────────────────────────────────────────────────────────────────────────
+DB.push({ id:'ch06', num:'06', title:'Inverse Trig & Hyperbolic Derivatives', tier:'High Importance', color:'#b388ff',
+  intro:'Inverse trig derivatives solve angle-finding rate problems. Hyperbolic functions model catenary cables, heat conduction, and velocity profiles in viscous flow.',
+  keys:'d/dx[arcsin]=1/√(1−x²) · d/dx[arctan]=1/(1+x²) · d/dx[arcsec]=1/(x√(x²−1)) · sinh/cosh/tanh derivatives · Catenary engineering',
+  P:[
+    {n:'6.01',d:1,q:'<m>d/dx[arcsin x]<\/m>',s:[{t:'Let y=arcsin x → siny=x → cosy·y\'=1 → y\'=1/cosy=1/√(1−x²)'}],a:'1/√(1−x²)',e:'Inverse kinematics: finding joint angle from end-effector position in robotic arms.'},
+    {n:'6.02',d:1,q:'<m>d/dx[arctan x]<\/m>',s:[{t:'y=arctanx → tany=x → sec²y·y\'=1 → y\'=cos²y=1/(1+x²)'}],a:'1/(1+x²)',e:'∫1/(1+x²)dx=arctan(x)+C appears in Laplace transform inversions.'},
+    {n:'6.03',d:1,q:'State derivatives of <m>sinh x<\/m> and <m>cosh x<\/m>.',s:[{t:'d/dx[sinhx]=coshx; d/dx[coshx]=sinhx'}],a:'(sinh x)\'=cosh x; (cosh x)\'=sinh x',e:'Note: both derivatives are positive — unlike trig where cos→−sin.'},
+    {n:'6.04',d:2,q:'Differentiate <m>f(x)=arcsin(3x)<\/m>',s:[{t:'Chain: 3/√(1−9x²)'}],a:'3/√(1−9x²)'},
+    {n:'6.05',d:2,q:'Differentiate <m>f(x)=arctan(x²)<\/m>',s:[{t:'2x/(1+x⁴)'}],a:'2x/(1+x⁴)'},
+    {n:'6.06',d:2,q:'Differentiate <m>f(x)=tanh x<\/m>',s:[{t:'sinhx/coshx → quotient: (cosh²x−sinh²x)/cosh²x=1/cosh²x=sech²x'}],a:'sech²x',e:'Velocity profile in Couette flow between plates follows tanh. Derivative gives shear stress distribution.'},
+    {n:'6.07',d:2,q:'Differentiate <m>f(x)=x·arctan x<\/m>',s:[{t:'Product: arctan x + x/(1+x²)'}],a:'arctan x + x/(1+x²)'},
+    {n:'6.08',d:3,q:'Catenary cable <m>y=a·cosh(x/a)<\/m>. Find slope and minimum point.',
+     s:[{t:'dy/dx=sinh(x/a). Zero at x=0 → minimum'},{t:'y(0)=a·cosh(0)=a (minimum height)'}],a:'Slope=sinh(x/a); minimum at x=0, y=a',e:'Hanging cables (power lines, bridge cables) follow the catenary. Minimum sag occurs at midspan.'},
+    {n:'6.09',d:3,q:'Differentiate <m>f(x)=arctan(sin x)<\/m>',s:[{t:'cosx/(1+sin²x)'}],a:'cos x/(1+sin²x)'},
+    {n:'6.10',d:3,q:'Find <m>d/dx[arcsec x]<\/m>.',
+     s:[{t:'y=arcsec x → sec y=x → secytany·y\'=1'},{t:'y\'=1/(secytany)=1/(x√(x²−1))'}],a:'1/(x√(x²−1))',e:'Appears in solid angle integrals and spherical coordinate transformations.'},
+    {n:'6.11',d:3,q:'Show <m>d/dx[arctan x + arctan(1/x)]=0<\/m> for x>0.',
+     s:[{t:'d/dx[arctanx]=1/(1+x²). d/dx[arctan(1/x)]=−1/(1+x²)'},{t:'Sum = 0 ✓. So arctan x + arctan(1/x)=π/2 (constant) for x>0.'}],a:'Zero — sum is constant π/2',e:'Used in angle-tracking algorithms to handle quadrant singularities.'},
+    {n:'6.12',d:3,q:'Inductor current: <m>i(t)=I₀·tanh(t/τ)<\/m>. Find di/dt and initial slope.',
+     s:[{t:'di/dt=(I₀/τ)·sech²(t/τ). At t=0: sech(0)=1 → (I₀/τ)'}],a:'di/dt=(I₀/τ)sech²(t/τ); initial slope=I₀/τ',e:'Tanh current profile in saturable inductors. Initial slope gives the charging rate.'},
+    {n:'6.13',d:4,q:'Differentiate <m>f(x)=sinh(3x²)<\/m>.',s:[{t:'Chain: 6x·cosh(3x²)'}],a:'6x cosh(3x²)'},
+    {n:'6.14',d:4,q:'Prove the identity <m>cosh²x−sinh²x=1<\/m>.',
+     s:[{t:'coshx=(eˣ+e⁻ˣ)/2, sinhx=(eˣ−e⁻ˣ)/2'},{t:'(eˣ+e⁻ˣ)²−(eˣ−e⁻ˣ)²=4eˣe⁻ˣ=4. Divide by 4: identity ✓'}],a:'cosh²x − sinh²x = 1 ✓',e:'Hyperbolic analog of sin²+cos²=1. Appears in relativistic mechanics and heat conduction.'},
+    {n:'6.15',d:4,q:'Differentiate <m>f(x)=arcsin(x)/√(1−x²)<\/m>.',
+     s:[{t:'Quotient rule. u=arcsinx, v=√(1−x²). u\'=1/√(1−x²), v\'=−x/√(1−x²)'},{t:'f\'=[v·u\'−u·v\']/v²=[1+(x·arcsinx)/√(1−x²)]/(1−x²)'}],a:'[1 + x·arcsin x/√(1−x²)] / (1−x²)'},
+    {n:'6.16',d:4,q:'Differentiate <m>f(x)=arctan(√((1−x)/(1+x)))<\/m> and simplify.',
+     s:[{t:'Let u=√((1−x)/(1+x)). 1+u²=2/(1+x).'},{t:'du/dx=−1/(√(1−x²)). d/dx[arctanu]=−1/(2√(1−x²))'}],a:'−1/(2√(1−x²))'},
+  ]
+});
+
+// ────────────────────────────────────────────────────────────────────────
+// CH 07 · TANGENT LINES & LINEARIZATION  (12 problems)
+// ────────────────────────────────────────────────────────────────────────
+DB.push({ id:'ch07', num:'07', title:'Tangent Lines & Linear Approximation', tier:'Foundation', color:'#ffd700',
+  intro:'The tangent line is the best linear model for a curve at a point. It underlies Newton\'s Method, sensitivity analysis, and the entire concept of linearization in engineering.',
+  keys:'Slope=f\'(a) · Point-slope form · Normal lines (slope=−1/f\'(a)) · L(x)=f(a)+f\'(a)(x−a) · Differentials · Error estimation',
+  P:[
+    {n:'7.01',d:1,q:'Tangent to <m>y=x²+1<\/m> at x=2.',
+     s:[{t:'y(2)=5, y\'=2x → m=4'},{t:'y−5=4(x−2) → y=4x−3'}],a:'y = 4x − 3'},
+    {n:'7.02',d:1,q:'Tangent to <m>y=sin x<\/m> at x=π/6.',
+     s:[{t:'y=1/2, slope=cos(π/6)=√3/2'},{t:'y−1/2=(√3/2)(x−π/6)'}],a:'y = (√3/2)(x−π/6) + 1/2'},
+    {n:'7.03',d:2,q:'Normal line to <m>y=x³<\/m> at x=1.',
+     s:[{t:'y(1)=1, y\'=3x²→m_tan=3. m_normal=−1/3'},{t:'y−1=−(1/3)(x−1) → y=−x/3+4/3'}],a:'y = −x/3 + 4/3',e:'Normal lines in cam design: follower force acts along the normal to the cam profile.'},
+    {n:'7.04',d:2,q:'Linearize <m>f(x)=eˣ<\/m> at a=0 and estimate e^0.1.',
+     s:[{t:'L(x)=1+x. L(0.1)=1.1. Actual: e^0.1≈1.105. Error≈0.5%'}],a:'L(x)=1+x; e^0.1≈1.1',e:'Linearization underpins all first-order Taylor approximations in sensor calibration.'},
+    {n:'7.05',d:2,q:'Find all points on <m>y=x³−3x<\/m> where the tangent is horizontal.',
+     s:[{t:'y\'=3x²−3=0→x=±1'},{t:'Points: (1,−2) and (−1,2)'}],a:'(1,−2) and (−1,2)',e:'Horizontal tangents mark local extrema — maximum stress, minimum deflection, etc.'},
+    {n:'7.06',d:2,q:'Linearization of <m>f(x)=√x<\/m> at a=4.',
+     s:[{t:'f(4)=2, f\'(4)=1/4. L(x)=2+(x−4)/4=x/4+1'}],a:'L(x) = x/4 + 1'},
+    {n:'7.07',d:3,q:'Tangent to <m>x²+y²=25<\/m> at (3,4).',
+     s:[{t:'dy/dx=−x/y=−3/4. Line: y−4=−(3/4)(x−3) → 3x+4y=25'}],a:'3x + 4y = 25',e:'Tangent to a circle at contact point — used in gear tooth mesh analysis.'},
+    {n:'7.08',d:3,q:'Use differentials to estimate error in V=(4/3)πr³ with r=5±0.05 cm.',
+     s:[{t:'dV=4πr²·dr=4π(25)(0.05)=5π≈15.7cm³'},{t:'Relative error=3dr/r=3%'}],a:'dV≈15.7cm³; relative error≈3%',e:'Error propagation via differentials: standard tool in manufacturing tolerance analysis.'},
+    {n:'7.09',d:3,q:'Tangent to <m>y=ln x<\/m> at x=e. Estimate ln(2.8).',
+     s:[{t:'y(e)=1, slope=1/e. Tangent: y=x/e'},{t:'ln(2.8)≈2.8/e≈1.030 ✓'}],a:'y=x/e; ln(2.8)≈1.030'},
+    {n:'7.10',d:4,q:'Estimate <m>sin(31°)<\/m> by linearization at 30°.',
+     s:[{t:'31°=π/6+π/180. a=π/6: f=1/2, f\'=√3/2'},{t:'L=1/2+(√3/2)(π/180)≈0.5+0.01511≈0.5151'}],a:'sin(31°) ≈ 0.5151 (actual: 0.5150)'},
+    {n:'7.11',d:4,q:'Find where tangent to <m>y=x²eˣ<\/m> has slope zero.',
+     s:[{t:'y\'=eˣ(2x+x²)=xeˣ(x+2)=0 → x=0 or x=−2'}],a:'x=0 and x=−2'},
+    {n:'7.12',d:4,q:'Sensitivity analysis: beam deflection <m>δ=PL³/(3EI)<\/m>. Find dδ/dL near L=2m with P=1000N, E=200GPa, I=10⁻⁵m⁴.',
+     s:[{t:'dδ/dL=PL²/(EI)=1000(4)/(2×10⁶)=2×10⁻³ m/m'},{t:'A 10cm increase in L causes δ to change by 0.2mm'}],a:'dδ/dL=2×10⁻³; 10cm longer → 0.2mm more deflection',e:'Sensitivity analysis using differentials is standard in structural design tolerance studies.'},
+  ]
+});
+
+// ────────────────────────────────────────────────────────────────────────
+// CH 08 · CRITICAL POINTS & DERIVATIVE TESTS  (18 problems)
+// ────────────────────────────────────────────────────────────────────────
+DB.push({ id:'ch08', num:'08', title:'Critical Points & Derivative Tests', tier:'High Importance', color:'#ff4d9e',
+  intro:'Critical points are where f\'=0 or undefined. The 1st, 2nd, and 3rd derivative tests classify them. These tools are the foundation of all engineering optimization.',
+  keys:'CP: f\'=0 or DNE · 1st Derivative Test: sign change of f\' · 2nd Derivative Test: f\'\'(c)>0→min, <0→max, =0→inconclusive · 3rd test: f\'=f\'\'=0 and f\'\'\'≠0 → inflection',
+  P:[
+    {n:'8.01',d:1,q:'Find critical points of <m>f(x)=x³−3x+2<\/m>.',
+     s:[{t:'f\'=3x²−3=3(x+1)(x−1)=0 → x=±1'}],a:'x = ±1'},
+    {n:'8.02',d:2,q:'Classify CPs of <m>f(x)=x³−3x+2<\/m> with 1st Derivative Test.',
+     s:[{t:'f\'=3(x+1)(x−1). Sign: +/−/+ around −1 and +1'},{t:'x=−1: +→− → local MAX f(−1)=4'},{t:'x=1: −→+ → local MIN f(1)=0'}],a:'Local max(−1,4); local min(1,0)',e:'1st derivative test: sign change of f\' is the most fundamental classification method.'},
+    {n:'8.03',d:2,q:'Classify CPs of <m>f(x)=x³−3x+2<\/m> with 2nd Derivative Test.',
+     s:[{t:'f\'\'=6x. f\'\'(−1)=−6<0→MAX. f\'\'(1)=6>0→MIN'}],a:'x=−1: max; x=1: min'},
+    {n:'8.04',d:2,q:'Absolute extrema of <m>f(x)=x²−4x+3<\/m> on [0,3].',
+     s:[{t:'f\'=2x−4=0→x=2. Evaluate f(0)=3, f(2)=−1, f(3)=0'},{t:'Max=3 at x=0; Min=−1 at x=2'}],a:'Abs max=3 at x=0; Abs min=−1 at x=2',e:'Evaluate f at ALL critical points and endpoints. Never miss the endpoints.'},
+    {n:'8.05',d:2,q:'Critical points of <m>f(x)=x^(2/3)<\/m>.',
+     s:[{t:'f\'=(2/3)x^(−1/3). Undefined at x=0 (cusp).'},{t:'x=0 is a critical point where f\'DNE'}],a:'CP at x=0 (cusp; f\'undefined)',e:'Cusps produce critical points without f\'=0. Common in piecewise and absolute-value material models.'},
+    {n:'8.06',d:3,q:'Find and classify CPs of <m>f(x)=x⁴−4x³<\/m>.',
+     s:[{t:'f\'=4x³−12x²=4x²(x−3). CPs: x=0,3'},{t:'f\'\'=12x²−24x. f\'\'(0)=0 (inconclusive!). f\'\'(3)=36>0→MIN'},{t:'Use 1st test at x=0: f\'<0 both sides → neither max nor min → INFLECTION'}],a:'x=3: local min f=−27; x=0: neither (inflection)',e:'When f\'\'=0 at CP, MUST use 1st derivative test. Common student mistake: assuming f\'\'=0 means inflection always.'},
+    {n:'8.07',d:3,q:'The 3rd Derivative Test: if <m>f\'(a)=f\'\'(a)=0<\/m> but <m>f\'\'\'(a)≠0<\/m>, what is x=a?',
+     s:[{t:'f\'=0 → CP. f\'\'=0 → 2nd test fails. f\'\'\'≠0 → inflection point (concavity changes)'},{t:'x=a is an inflection point with a horizontal tangent, NOT an extremum.'}],a:'Inflection point (not extremum)',e:'3rd Derivative Test is needed for inflection points where the tangent is horizontal — rare but important.'},
+    {n:'8.08',d:3,q:'Find absolute extrema of <m>f(x)=2sin x−x<\/m> on [0,2π].',
+     s:[{t:'f\'=2cosx−1=0→cosx=1/2→x=π/3,5π/3'},{t:'f(0)=0, f(π/3)=√3−π/3≈0.685, f(5π/3)≈−6.97, f(2π)=−2π'},{t:'Max≈0.685 at π/3; Min≈−6.97 at 5π/3'}],a:'Max≈0.685 at x=π/3; Min≈−6.97 at x=5π/3'},
+    {n:'8.09',d:3,q:'Find and classify CPs of <m>f(x)=xe^(−x)<\/m>.',
+     s:[{t:'f\'=e⁻ˣ(1−x)=0→x=1'},{t:'f\'\'=e⁻ˣ(x−2). f\'\'(1)=−e⁻¹<0→MAX'},{t:'f(1)=1/e≈0.368'}],a:'Local max at x=1, f=1/e',e:'xe^(−x) models first-order impulse response envelope — the maximum occurs exactly at t=τ (time constant).'},
+    {n:'8.10',d:3,q:'Force on a piston: <m>F(θ)=F₀sinθcosθ<\/m> for θ∈[0,π/2]. Maximize F.',
+     s:[{t:'F=(F₀/2)sin(2θ). Max at sin(2θ)=1→2θ=π/2→θ=π/4'},{t:'F_max=F₀/2'}],a:'θ=45°, F_max=F₀/2',e:'Maximum tangential force in a crank-slider occurs at 45° crank angle.'},
+    {n:'8.11',d:3,q:'CPs of <m>f(x)=sin x+cos x<\/m> on [0,2π].',
+     s:[{t:'f\'=cosx−sinx=0→tanx=1→x=π/4,5π/4'},{t:'f(π/4)=√2 (max), f(5π/4)=−√2 (min)'}],a:'Max √2 at x=π/4; Min −√2 at x=5π/4'},
+    {n:'8.12',d:4,q:'Apply the EVT to find extrema of <m>f(x)=x³−3x²+1<\/m> on [−1,3].',
+     s:[{t:'f\'=3x²−6x=3x(x−2)=0→x=0,2'},{t:'f(−1)=−3, f(0)=1, f(2)=−3, f(3)=1'},{t:'Abs max=1 (at x=0 and x=3); Abs min=−3 (at x=−1 and x=2)'}],a:'Max=1 at x=0,3; Min=−3 at x=−1,2',e:'EVT guarantees absolute extrema on closed intervals — essential for structural safety margins.'},
+    {n:'8.13',d:4,q:'Find extrema of <m>f(x)=x²+1/x<\/m> on (0,∞).',
+     s:[{t:'f\'=2x−1/x²=0→x³=1/2→x=(1/2)^(1/3)'},{t:'f\'\'=2+2/x³>0→MIN everywhere'},{t:'f_min=3·(1/2)^(2/3)/2...≈1.89'}],a:'Absolute minimum on (0,∞) at x=(1/2)^(1/3)≈0.794'},
+    {n:'8.14',d:4,q:'<m>f(x)=x^(2/3)(x−5)<\/m> — find and classify all CPs.',
+     s:[{t:'f\'=(5x−10)/(3x^(1/3))=(5/3)(x−2)/x^(1/3). CPs: x=0 (undef), x=2'},{t:'Sign of f\': x<0:+, x∈(0,2):−, x>2:+'},{t:'x=0:+→− local max f=0. x=2:−→+ local min f=2^(2/3)(−3)≈−4.76'}],a:'Local max(0,0); local min(2,≈−4.76)'},
+    {n:'8.15',d:4,q:'Power in a resistor: <m>P=V²/R<\/m>. V is fixed. For what R is the current I=V/R maximized?',
+     s:[{t:'I=V/R. dI/dR=−V/R²<0 always → I decreases as R increases'},{t:'Maximum current at minimum resistance, i.e. R→0'}],a:'I is maximized as R→0 (short circuit)',e:'Ohm\'s law: lower resistance → higher current. Practical constraint: R must remain above minimum safe value.'},
+    {n:'8.16',d:4,q:'nth Derivative Test: <m>f(x)=x⁴<\/m> at x=0. Apply the test.',
+     s:[{t:'f\'=4x³, f\'\'=12x², f\'\'\'=24x, f^(4)=24'},{t:'All derivatives vanish at x=0 except f^(4)=24>0'},{t:'4th derivative (even order, positive) → absolute minimum at x=0'}],a:'Absolute minimum at x=0 (confirmed by 4th derivative test)',e:'nth derivative test: if first non-zero derivative at CP has even order, it\'s an extremum; odd order means inflection.'},
+    {n:'8.17',d:4,q:'Find the extreme values of <m>f(x)=arctan x − x/2<\/m>.',
+     s:[{t:'f\'=1/(1+x²)−1/2=0→x²=1→x=±1'},{t:'f\'\'=−2x/(1+x²)². At x=1: <0→MAX; x=−1: >0→MIN'},{t:'f(1)=π/4−1/2≈0.285; f(−1)=−π/4+1/2≈−0.285'}],a:'Local max at x=1, f=π/4−1/2; local min at x=−1, f=−π/4+1/2'},
+    {n:'8.18',d:4,q:'Spring-mass characteristic: poles of <m>G(s)=(1/(ms²+cs+k))<\/m> at <m>s²+cs/m+k/m=0<\/m>. Classify overdamped vs underdamped using discriminant.',
+     s:[{t:'Discriminant Δ=(c/m)²−4(k/m)=(c²−4mk)/m²'},{t:'Δ>0: two real roots → overdamped (no oscillation)'},{t:'Δ=0: repeated root → critically damped'},{t:'Δ<0: complex roots → underdamped (oscillation)'}],a:'Δ>0 overdamped; Δ=0 critical; Δ<0 underdamped',e:'The discriminant of the characteristic polynomial determines the system\'s transient behavior — the most fundamental classification in control.'},
+  ]
+});
+
+// ────────────────────────────────────────────────────────────────────────
+// CH 09 · CONCAVITY & INFLECTION POINTS  (14 problems)
+// ────────────────────────────────────────────────────────────────────────
+DB.push({ id:'ch09', num:'09', title:'Concavity & Inflection Points', tier:'High Importance', color:'#00d4ff',
+  intro:'Concavity tells you whether the slope is increasing or decreasing. Inflection points mark transitions — in beams, stress distributions, and logistic growth curves.',
+  keys:'f\'\'>0→concave up · f\'\'<0→concave down · Inflection: f\'\'=0 AND sign changes · Engineering inflection significance',
+  P:[
+    {n:'9.01',d:1,q:'Concavity intervals of <m>f(x)=x³−3x<\/m>.',
+     s:[{t:'f\'\'=6x. Concave down x<0, up x>0. Inflection at (0,0)'}],a:'Concave down (−∞,0); up (0,∞); inflection at (0,0)',e:'Inflection in beam deflection = maximum slope = ideal location for a pin joint.'},
+    {n:'9.02',d:2,q:'Find inflections of <m>f(x)=x⁴−4x²<\/m>.',
+     s:[{t:'f\'\'=12x²−8=4(3x²−2)=0→x=±√(2/3)=±√6/3'},{t:'Sign changes at both → inflections at x=±√6/3'}],a:'Inflections at x=±√6/3≈±0.816'},
+    {n:'9.03',d:2,q:'Inflections of <m>f(x)=xe^x<\/m>.',
+     s:[{t:'f\'\'=e^x(2+x)=0→x=−2. Sign changes → inflection at (−2,−2e⁻²)'}],a:'Inflection at (−2, −2e⁻²)'},
+    {n:'9.04',d:2,q:'Concavity of <m>f(x)=sin x<\/m> on [0,2π].',
+     s:[{t:'f\'\'=−sinx. Concave down (0,π); up (π,2π). Inflection at x=π'}],a:'Down (0,π); up (π,2π); inflection at (π,0)'},
+    {n:'9.05',d:2,q:'Does <m>f\'\'(a)=0<\/m> guarantee an inflection? Give counter-example.',
+     s:[{t:'No. Example: f(x)=x⁴. f\'\'(0)=0 but f\'\'≥0 always → no sign change → no inflection at x=0'}],a:'No — f\'\'=0 alone is NOT sufficient; concavity must change',e:'Common error: assuming f\'\'=0 always means inflection. Always verify sign change.'},
+    {n:'9.06',d:3,q:'Find inflections of <m>f(x)=x/(x²+1)<\/m>.',
+     s:[{t:'f\'\'=2x(x²−3)/(x²+1)³=0→x=0,±√3'},{t:'All three are sign changes → inflections at x=0,±√3'}],a:'Inflections at x=0, ±√3'},
+    {n:'9.07',d:3,q:'Gaussian bell curve <m>f(x)=e^(−x²)<\/m>. Find inflection points.',
+     s:[{t:'f\'\'=(4x²−2)e^(−x²)=0→x=±1/√2'},{t:'Both are sign changes → inflections at (±1/√2, e^(−1/2))'}],a:'Inflections at (±1/√2, 1/√e)≈(±0.707, 0.607)',e:'The inflection points of the Gaussian define its standard deviation σ — fundamental to quality control.'},
+    {n:'9.08',d:3,q:'Prove that if <m>f\'\'(x)>0<\/m> on (a,b), any chord lies above the curve.',
+     s:[{t:'f\'\'>0 means slope is increasing (f is convex).'},{t:'For x₁<x₂ in (a,b) and t∈(0,1): f(tx₁+(1−t)x₂) ≤ tf(x₁)+(1−t)f(x₂)'},{t:'This is Jensen\'s inequality for convex functions.'}],a:'f\'\'>0 → convex → chord above curve (Jensen\'s inequality)',e:'Convexity guarantees uniqueness of minimum in optimization — key in structural design and machine learning.'},
+    {n:'9.09',d:3,q:'Stress distribution: <m>σ(x)=3x⁴−16x³+24x²<\/m>. Find inflections.',
+     s:[{t:'σ\'\'=12(x−2)(3x−2). Zero at x=2/3 and x=2. Both sign changes → inflections'}],a:'Inflections at x=2/3 and x=2',e:'Inflection points in stress distributions mark the transition from sagging to hogging — critical for joint and hinge location.'},
+    {n:'9.10',d:4,q:'Beam deflection <m>y(x)=x⁴−4Lx³+6L²x²<\/m>. Find inflections.',
+     s:[{t:'y\'\'=12x²−24Lx+12L²=12(x−L)²≥0 always'},{t:'y\'\'=0 at x=L but no sign change (squared) → no inflection'}],a:'No inflection — beam curves only upward (always concave up)',e:'Cantilever deflection: curves only in one direction. Inflection would imply a reversal in curvature — not present here.'},
+    {n:'9.11',d:4,q:'Find inflections of <m>f(x)=ln(1+x²)<\/m>.',
+     s:[{t:'f\'\'=2(1−x²)/(1+x²)²=0→x=±1. Sign changes → inflections at (±1,ln2)'}],a:'Inflections at (±1, ln 2)'},
+    {n:'9.12',d:4,q:'Logistic curve <m>N(t)=K/(1+Ce^(−rt))<\/m>. Find the inflection point.',
+     s:[{t:'N\'=rN(1−N/K). N\'\'=0 when N\'=0 or N=K/2'},{t:'Inflection at N=K/2 (half carrying capacity)'}],a:'Inflection at N=K/2',e:'Maximum growth rate of a population (or epidemic) occurs at half the carrying capacity — the ideal harvest point.'},
+    {n:'9.13',d:4,q:'Particle: <m>s(t)=t⁴−8t³+18t²<\/m>. When is the particle decelerating?',
+     s:[{t:'v=4t³−24t²+36t=4t(t−3)². a=12t²−48t+36=12(t−1)(t−3)'},{t:'Deceleration: v and a have opposite signs. v>0 for t>0; a<0 for 1<t<3 → decelerating on (1,3)'}],a:'Decelerating on t∈(1,3)',e:'Acceleration sign analysis determines braking zones in vehicle dynamics and conveyor control.'},
+    {n:'9.14',d:4,q:'S-curve engineering stress-strain model: <m>σ=Eε−kε³<\/m>. Find the yield (inflection) point.',
+     s:[{t:'d²σ/dε²=−6kε=0→ε=0 (trivial). dσ/dε=E−3kε²=0 at ε_y=√(E/3k)'},{t:'This is the zero-stiffness point (tangent modulus=0), equivalent to the yield point'},{t:'σ_y=(2E/3)√(E/3k)'}],a:'Yield at ε=√(E/3k), σ_y=(2E/3)√(E/3k)',e:'Ramberg-Osgood model: yield = point of zero tangent stiffness. Engineers must design below this level.'},
+  ]
+});
+
+// ────────────────────────────────────────────────────────────────────────
+// CH 10 · RELATED RATES  (16 problems)
+// ────────────────────────────────────────────────────────────────────────
+DB.push({ id:'ch10', num:'10', title:'Related Rates', tier:'High Importance', color:'#ff6b35',
+  intro:'Related rates connect how two changing quantities are linked by a geometric or physical relationship, then differentiate both sides with respect to time.',
+  keys:'Differentiate equation w.r.t. time · Chain rule every variable · Draw and label diagram · Substitute known values AFTER differentiating',
+  P:[
+    {n:'10.01',d:2,q:'Balloon inflated at 10cm³/s. How fast does radius grow at r=5cm?',
+     s:[{t:'V=(4/3)πr³ → dV/dt=4πr²·dr/dt'},{t:'10=4π(25)dr/dt → dr/dt=1/(10π)≈0.032cm/s'}],a:'dr/dt=1/(10π)≈0.032 cm/s',e:'Volume-to-radius rate: models gas expansion and droplet growth.'},
+    {n:'10.02',d:2,q:'Ladder (10m) slides: base moves away at 0.5m/s. How fast does top descend at base=6m?',
+     s:[{t:'x²+y²=100. 2xẋ+2yẏ=0. At x=6: y=8'},{t:'2(6)(0.5)+2(8)ẏ=0→ẏ=−3/8 m/s'}],a:'−3/8 = −0.375 m/s (descending)',e:'Models telescoping supports and sliding mechanisms.'},
+    {n:'10.03',d:2,q:'Conical tank (r=3m,h=6m) drains at 2m³/min. Rate of level drop at h=2m?',
+     s:[{t:'r=h/2 → V=πh³/12. dV/dt=(π/4)h²·dh/dt'},{t:'−2=(π/4)(4)dh/dt → dh/dt=−2/π≈−0.637m/min'}],a:'dh/dt=−2/π≈−0.637 m/min',e:'Conical draining: models sedimentation tanks and hoppers.'},
+    {n:'10.04',d:2,q:'Cars leave intersection at 90°. Car A: north 60km/h. Car B: east 80km/h. Rate of separation after 1h?',
+     s:[{t:'D=100t → dD/dt=100 km/h (constant here)'}],a:'dD/dt=100 km/h',e:'Distance-rate: models radar tracking.'},
+    {n:'10.05',d:3,q:'Piston in circular cam: x²+y²=1. dx/dt=3cm/s. Find dy/dt at x=0.6.',
+     s:[{t:'2xẋ+2yẏ=0 → ẏ=−xẋ/y. At x=0.6: y=0.8'},{t:'ẏ=−0.6(3)/0.8=−2.25cm/s'}],a:'dy/dt=−2.25 cm/s',e:'Crank-slider mechanism: piston velocity from crank rotation. Fundamental in engine kinematics.'},
+    {n:'10.06',d:3,q:'Camera tracks rocket (2km away, going vertical). At h=1km speed=500m/s. Rate of elevation angle change?',
+     s:[{t:'tanθ=h/2000. sec²θ·dθ/dt=dh/dt/2000'},{t:'At h=1000: sec²θ=1.25. dθ/dt=500/(2000×1.25)=0.2rad/s'}],a:'dθ/dt=0.2 rad/s',e:'Angle-tracking models servo camera and radar systems.'},
+    {n:'10.07',d:3,q:'Gear (r=5cm) drives rack at ω=4rad/s. Speed of rack?',
+     s:[{t:'v=rω=5×4=20cm/s'}],a:'v=20 cm/s',e:'Gear-to-rack: rotational→linear. Used in steering and CNC table drives.'},
+    {n:'10.08',d:3,q:'Cylinder: r=4cm growing at 1cm/s, h=10cm shrinking at 2cm/s. Find dV/dt.',
+     s:[{t:'dV/dt=π(2rh·ṙ+r²·ḣ)=π(80−32)=48π≈150.8cm³/s'}],a:'dV/dt=48π≈150.8 cm³/s',e:'Multi-variable related rates model simultaneous dimensional changes in manufacturing.'},
+    {n:'10.09',d:3,q:'Blood vessel: Q=kr⁴. r increasing at 0.1mm/s from r=2mm. Find dQ/dt.',
+     s:[{t:'dQ/dt=4kr³·ṙ=4k(8)(0.1)=3.2k'}],a:'dQ/dt=3.2k',e:'Flow is extremely sensitive to radius (r⁴). Small vessel dilation causes large flow changes — critical in vascular physiology.'},
+    {n:'10.10',d:3,q:'Robot arm: link 1 (0.5m) at θ₁\'=2rad/s, link 2 (0.3m) at θ₂\'=3rad/s. End-effector speed when horizontal?',
+     s:[{t:'ẋ=−0.5(2)−0.3(2+3)=−2.5m/s'},{t:'ẏ=0.5(2)+0.3(2+3)=2.5m/s'},{t:'speed=√(6.25+6.25)=2.5√2≈3.54m/s'}],a:'≈3.54 m/s',e:'Robot Jacobian: end-effector velocity from joint rates. Core of robot kinematics.'},
+    {n:'10.11',d:4,q:'Crank radius r=0.1m, ω=10rad/s. Connecting rod L=0.4m. Piston speed at θ=90°?',
+     s:[{t:'x=rcosθ+√(L²−r²sin²θ). dx/dt≈−rωsinθ=−0.1(10)(1)=−1m/s at θ=π/2'}],a:'Piston speed≈1 m/s at θ=90°',e:'Crank-slider kinematics: fundamental in reciprocating engine and compressor design.'},
+    {n:'10.12',d:4,q:'Two gears mesh: Gear 1 (30T, r=5cm) at 100RPM drives Gear 2 (20T). Find Gear 2 RPM and pitch-line velocity.',
+     s:[{t:'N₂=100×(30/20)=150RPM. r₂=5×(20/30)=10/3cm'},{t:'v=r₁ω₁=5×(100×2π/60)=52.4cm/s'}],a:'Gear 2: 150RPM; pitch velocity=52.4cm/s',e:'Meshing gears have equal pitch-line velocities — the fundamental gear mesh constraint.'},
+    {n:'10.13',d:4,q:'Ship 10km from shore moves parallel at 20km/h. Rate of distance to lighthouse when ship is 6km past lighthouse?',
+     s:[{t:'D²=x²+100. At x=6: D=√136. dD/dt=6(20)/√136≈10.3km/h'}],a:'dD/dt≈10.3 km/h'},
+    {n:'10.14',d:4,q:'Gas compression PVᵞ=const (γ=1.4). P=100kPa, V=0.01m³, dV/dt=−0.002m³/s. Find dP/dt.',
+     s:[{t:'PVᵞ=C → ṖVᵞ+PγVᵞ⁻¹V̇=0'},{t:'Ṗ=−γP·V̇/V=−1.4(100000)(−0.002)/0.01=28000Pa/s'}],a:'dP/dt=28 kPa/s',e:'Adiabatic compression rate — critical for compressor and engine design.'},
+    {n:'10.15',d:4,q:'Angle of elevation of a kite increases at 0.1rad/min. String length constant at 100m. The kite moves horizontally. Find dh/dt when θ=π/4.',
+     s:[{t:'h=100sinθ. dh/dt=100cosθ·dθ/dt=100(1/√2)(0.1)=10/√2≈7.07m/min'}],a:'dh/dt=10/√2≈7.07 m/min'},
+    {n:'10.16',d:4,q:'Hydraulic cylinder: P=2MPa, A=π(D/2)². D increasing at 1mm/s, P decreasing at 0.1MPa/s. D=100mm. Find dF/dt.',
+     s:[{t:'F=PA=P·πD²/4. Ḟ=ṖA+P·πD/2·Ḋ'},{t:'=−0.1×10⁶×π(0.01)²/4 + 5×10⁶×π(0.1)/2×0.001'},{t:'≈−785+785=0 N/s'}],a:'dF/dt=0 — force remains constant!',e:'In this case pressure decrease exactly compensates for area increase — a useful control result in hydraulic circuits.'},
+  ]
+});
+
+// ────────────────────────────────────────────────────────────────────────
+// CH 11 · MOTION  (14 problems)
+// ────────────────────────────────────────────────────────────────────────
+DB.push({ id:'ch11', num:'11', title:'Motion — Kinematics & Dynamics', tier:'Applications', color:'#7fff6b',
+  intro:'Position, velocity, and acceleration are linked by differentiation. This is calculus meeting Newtonian mechanics — the core of every dynamics course.',
+  keys:'v=ds/dt · a=dv/dt · Total distance vs displacement · Speed increases when v and a same sign · Jerk=d³s/dt³ · Oscillatory motion',
+  P:[
+    {n:'11.01',d:1,q:'<m>s(t)=t²−4t+3<\/m>. Find v(t), a(t), and when at rest.',s:[{t:'v=2t−4; a=2. Rest: t=2s'}],a:'v=2t−4; a=2; rest at t=2'},
+    {n:'11.02',d:2,q:'Ball: <m>h(t)=−4.9t²+20t+1.5<\/m>m. Find max height and landing time.',
+     s:[{t:'Max: v=0→t=20/9.8=2.04s. h_max≈21.4m'},{t:'Landing: quadratic formula → t≈4.15s'}],a:'Max≈21.4m at t≈2.04s; lands t≈4.15s',e:'Projectile with initial height — applied to ballistics, jets, and thrown objects.'},
+    {n:'11.03',d:2,q:'Shaft: <m>θ(t)=2t³−6t<\/m>rad. Find ω, α, and when shaft stops.',
+     s:[{t:'ω=6t²−6=6(t²−1). Zero at t=1s'},{t:'α=12t'}],a:'ω=6(t²−1); α=12t; stops at t=1s',e:'Angular kinematic chain: fundamental in motor and brake sizing.'},
+    {n:'11.04',d:2,q:'<m>s(t)=sin(πt)<\/m>. Find v and a at t=0.5s and total distance for 0≤t≤2.',
+     s:[{t:'v=πcos(πt), a=−π²sin(πt). At t=0.5: v=0, a=−π²'},{t:'Total distance=4m (two full oscillations of amplitude 1)'}],a:'v(0.5)=0; a(0.5)=−π²; distance=4m'},
+    {n:'11.05',d:3,q:'<m>s(t)=t³−9t<\/m>. When does particle move left? When is speed increasing?',
+     s:[{t:'v=3(t²−3). Negative: t∈(−√3,√3) → moves LEFT'},{t:'a=6t. Speed increases when v,a same sign: t>√3 or t<−√3'}],a:'Left: t∈(−√3,√3); speed increases: |t|>√3'},
+    {n:'11.06',d:3,q:'Jerk: <m>s(t)=t⁴−4t³<\/m>. Find jerk j(t) and when j=0.',
+     s:[{t:'a=12t²−24t. j=24t−24=24(t−1). Zero at t=1'}],a:'j=24(t−1); j=0 at t=1s',e:'High jerk causes mechanical fatigue and passenger discomfort in vehicles. Bounded by design.'},
+    {n:'11.07',d:3,q:'Verify that <m>x(t)=Acos(ωₙt)<\/m> satisfies <m>ẍ+ωₙ²x=0<\/m>.',
+     s:[{t:'ẋ=−Aωₙsinωₙt; ẍ=−Aωₙ²cosωₙt=−ωₙ²x'},{t:'ẍ+ωₙ²x=0 ✓'}],a:'Verified ✓',e:'Newton\'s 2nd law for a spring: mẍ=−kx → ωₙ=√(k/m).'},
+    {n:'11.08',d:3,q:'<m>s(t)=t³−6t²+9t<\/m>. Find total distance on [0,5].',
+     s:[{t:'v=3(t−1)(t−3). Zeros at t=1,3'},{t:'s(0)=0,s(1)=4,s(3)=0,s(5)=20'},{t:'Total=|4−0|+|0−4|+|20−0|=28m'}],a:'Total distance=28m',e:'Total distance ≠ displacement when direction reverses — odometer vs GPS.'},
+    {n:'11.09',d:3,q:'Car brakes: <m>v(t)=30−6t<\/m>m/s. Find stopping distance.',
+     s:[{t:'Stop: t=5s. s=∫₀⁵(30−6t)dt=150−75=75m'}],a:'75m',e:'Braking distance: fundamental for road safety and ABS calibration.'},
+    {n:'11.10',d:4,q:'Damped oscillation: <m>x(t)=e^(−t)cos(2t)<\/m>. Find velocity and when x=0.',
+     s:[{t:'v=e⁻ᵗ(−cos2t−2sin2t)'},{t:'x=0: cos2t=0→t=π/4+nπ/2'}],a:'v=e^(−t)(−cos2t−2sin2t); zeros at t=π/4,3π/4,...',e:'Underdamped vibration: exponential envelope decays at rate ζωₙ.'},
+    {n:'11.11',d:4,q:'Cycloidal cam: <m>y(θ)=h/2·(1−cos(2πθ/β))<\/m>. Find peak velocity.',
+     s:[{t:'y\'=hπ/β·sin(2πθ/β). Max at sin=1: v_max=hπ/β'}],a:'Peak velocity=hπ/β',e:'Cycloidal cam gives smooth, bounded acceleration — widely used in high-speed valve timing.'},
+    {n:'11.12',d:4,q:'Pendulum: <m>θ(t)=0.2cos(ωₙt)<\/m> where ωₙ=√(g/L)=3.132rad/s. Find max bob speed.',
+     s:[{t:'θ\'=−0.2ωₙsinωₙt. Max |θ\'|=0.2ωₙ=0.6264rad/s'},{t:'Arc speed=L·|θ\'|_max=0.6264m/s (with L=1m)'}],a:'Max speed≈0.626 m/s',e:'Pendulum velocity analysis: used in clock design and seismic isolators.'},
+    {n:'11.13',d:4,q:'Disk of radius 0.2m: α=5t rad/s², starting from rest. Find ω(4s), θ(4s), and tip speed.',
+     s:[{t:'ω=∫αdt=2.5t². At t=4: ω=40rad/s'},{t:'θ=5t³/6. At t=4: θ≈53.3rad'},{t:'v_tip=rω=0.2×40=8m/s'}],a:'ω=40rad/s; θ≈53.3rad; v_tip=8m/s',e:'Rotating disk kinematics: integrating angular acceleration for run-up analysis.'},
+    {n:'11.14',d:4,q:'Helix: <m>r(t)=⟨cost,sint,t⟩<\/m>. Find speed.',
+     s:[{t:'v=⟨−sint,cost,1⟩. |v|=√(sin²t+cos²t+1)=√2 (constant)'}],a:'Speed=√2 (constant)',e:'Helical motion: constant pitch gives constant axial speed. Applied to screw thread and helix-angle tool path analysis.'},
+  ]
+});
+
+// ────────────────────────────────────────────────────────────────────────
+// CH 12 · OPTIMIZATION  (18 problems)
+// ────────────────────────────────────────────────────────────────────────
+DB.push({ id:'ch12', num:'12', title:'Optimization', tier:'High Importance', color:'#ffd700',
+  intro:'Optimization finds the best design — minimum material, maximum strength, shortest time, minimum cost. Every engineering design is fundamentally an optimization problem.',
+  keys:'Set up objective function · Express in one variable using constraints · Find CPs · Verify global optimum · Check endpoints if bounded',
+  P:[
+    {n:'12.01',d:2,q:'Rectangle with perimeter 20m. Maximize area.',
+     s:[{t:'A=w(10−w). dA/dw=10−2w=0→w=5'},{t:'A_max=25m²'}],a:'5m×5m, A=25m²',e:'Square maximizes area for fixed perimeter — applies to heat exchanger plate layout.'},
+    {n:'12.02',d:2,q:'Closed cylinder: volume 100π cm³. Minimize surface area.',
+     s:[{t:'h=100/r². S=2πr²+200π/r. dS/dr=4πr−200π/r²=0→r³=50'},{t:'r=∛50≈3.68cm, h≈7.37cm (h=2r)'}],a:'r=∛50≈3.68cm, h≈7.37cm',e:'Minimum material for given volume — can design, pressure vessel sizing.'},
+    {n:'12.03',d:3,q:'Beam: max strength∝wd². Cut from log (radius 0.3m). Find optimal w and d.',
+     s:[{t:'w²+d²=0.36. S=wd². Sub d²=0.36−w²'},{t:'dS/dw=0.36−3w²=0→w=√0.12≈0.346m, d≈0.490m'}],a:'w≈0.346m, d≈0.490m; d/w=√2',e:'Classic beam optimization: d/w=√2 for maximum bending strength from a round log.'},
+    {n:'12.04',d:3,q:'Minimum cost pipe: 5km land (cost k/km) + x km underwater (cost 3k/km). Sea is 3km wide, end is at B on opposite shore. Minimize total cost.',
+     s:[{t:'Underwater length=√(9+x²), land=5−x'},{t:'C=k(5−x)+3k√(9+x²). dC/dx=−k+3kx/√(9+x²)=0'},{t:'x=3/(2√2)≈1.06km'}],a:'Optimal x≈1.06km from shore-foot of B',e:'Minimum-cost routing for undersea cables and pipelines.'},
+    {n:'12.05',d:3,q:'Norman window (rectangle + semicircle): perimeter=6m. Maximize area.',
+     s:[{t:'r=radius. 2h+2r+πr=6→h=(6−r(2+π))/2'},{t:'A=2rh+πr²/2=6r−r²(2+π/2). dA/dr=6−r(4+π)=0→r=6/(4+π)≈0.84m'}],a:'r=6/(4+π)≈0.84m, h=r',e:'Norman window shape: same analysis applies to arch-topped doors and pressure vessel heads.'},
+    {n:'12.06',d:3,q:'Find point on parabola <m>y=x²<\/m> closest to (0,3).',
+     s:[{t:'D²=x²+(x²−3)². d/dx=2x(1+2x²−6)=2x(2x²−5)'},{t:'2x²=5→x=±√(5/2). D²=5/2+(5/2−3)²=11/4 < 9 (at origin)'},{t:'Closest: (±√(5/2), 5/2)'}],a:'(±√(5/2), 5/2)≈(±1.58, 2.5)',e:'Closest approach analysis used in mechanism clearance checking.'},
+    {n:'12.07',d:3,q:'Inscribed rectangle in parabolic arch <m>y=6−x²/6<\/m>. Maximize area.',
+     s:[{t:'A=2x(6−x²/6)=12x−x³/3. dA/dx=12−x²=0→x=2√3'},{t:'Max area=4√3·4=16√3≈27.7'}],a:'Max area=16√3 at x=2√3',e:'Cross-section optimization prototype for beam and column design.'},
+    {n:'12.08',d:4,q:'Cylinder of max stiffness (S∝bh³) inscribed in circle of radius R.',
+     s:[{t:'b²+h²=4R². S=bh³. dS/dh via substitution'},{t:'h²=3R²→h=R√3, b=R'}],a:'h=R√3, b=R; h/b=√3≈1.73',e:'Max stiffness ratio h/b=√3. Compare: max strength gives h/b=√2. Different objectives → different optimal shapes.'},
+    {n:'12.09',d:4,q:'Open-top box from 20×20cm sheet. Maximize volume.',
+     s:[{t:'V=x(20−2x)²=4x³−80x²+400x'},{t:'V\'=12x²−160x+400=0→3x²−40x+100=0→x=10/3'}],a:'x=10/3≈3.33cm; V_max≈592.6cm³',e:'Box optimization: standard sheet-metal and packaging design problem.'},
+    {n:'12.10',d:4,q:'Maximum power transfer: source EMF=12V, r=2Ω. Maximize P=V²R/(R+r)².',
+     s:[{t:'dP/dR=0→R=r=2Ω'},{t:'P_max=144×2/16=18W'}],a:'P_max=18W at R=r=2Ω',e:'Maximum power transfer theorem: R_load=R_source. Universal result in antenna matching and audio amplifiers.'},
+    {n:'12.11',d:4,q:'Gear ratio optimization: motor torque T=T₀−kω (linear). Maximize power P=Tω.',
+     s:[{t:'P=ω(T₀−kω). dP/dω=T₀−2kω=0→ω*=T₀/(2k)'},{t:'P_max=T₀²/(4k)'}],a:'Optimal ω=T₀/(2k); P_max=T₀²/(4k)',e:'Max power at half no-load speed. Universal for DC motors and hydraulic motors.'},
+    {n:'12.12',d:4,q:'Cantilever beam: <m>δ=PL³/(3EI)<\/m>. Allow δ≤5mm. P=2kN, E=200GPa, I=8×10⁻⁶m⁴. Find max L.',
+     s:[{t:'L³=3EIδ/P=3(200×10⁹)(8×10⁻⁶)(0.005)/2000=12'},{t:'L=∛12≈2.29m'}],a:'L_max≈2.29m',e:'Cantilever span limit: rearranging deflection formula to find maximum allowed length.'},
+    {n:'12.13',d:4,q:'Wire cut into square and circle. Minimize total enclosed area.',
+     s:[{t:'Side s=x/4, r=(L−x)/(2π). A=x²/16+(L−x)²/(4π)'},{t:'dA/dx=x/8−(L−x)/(2π)=0→x=4L/(4+π)'}],a:'Cut at x=4L/(4+π)',e:'Minimum area cut: classic variational problem.'},
+    {n:'12.14',d:4,q:'Hydraulic channel: trapezoidal, side angles 60°. For fixed perimeter P, maximize flow area.',
+     s:[{t:'Area=bh+h²/√3, perimeter=b+4h/√3=P'},{t:'A=Ph−3h²/√3. dA/dh=P−6h/√3=0→h=P√3/6'},{t:'Optimal: half-hexagon cross-section'}],a:'h=P√3/6; half-hexagon maximizes flow area',e:'Most hydraulically efficient trapezoidal channel = half-hexagon. Used in irrigation canal design.'},
+    {n:'12.15',d:4,q:'Von Mises criterion: σ_eff=√(σ²+3τ²). With σ=100MPa and τ=80MPa, find safety factor if σ_yield=250MPa.',
+     s:[{t:'σ_eff=√(10000+19200)=√29200≈170.9MPa'},{t:'SF=250/170.9≈1.46'}],a:'SF≈1.46',e:'Von Mises yield criterion: most used failure theory for ductile metals in combined loading.'},
+    {n:'12.16',d:4,q:'Fatigue life: N=A/σⁿ (A=10¹⁰, n=3). Find dN/dσ at σ=100MPa and interpret.',
+     s:[{t:'dN/dσ=−nA/σ^(n+1)=−3×10¹⁰/10⁸=−300 cycles/MPa'}],a:'dN/dσ=−300 cycles/MPa',e:'Each 1MPa increase reduces life by 300 cycles — illustrates why safety factors in fatigue design are critical.'},
+    {n:'12.17',d:4,q:'Minimum mass beam (width b, height h, area fixed A=bh). Maximize moment capacity M∝bh².',
+     s:[{t:'bh²=(A/h)h²=Ah. Maximize by maximizing h (given A fixed)'},{t:'Conclusion: deepest possible beam for fixed area → I-beam logic'}],a:'Maximize depth h for fixed area → maximum moment capacity',e:'I-beams and T-beams: deep, thin flanges give maximum bending resistance for minimum material.'},
+    {n:'12.18',d:4,q:'Forced vibration: amplitude X=F₀/[k√((1−r²)²+(2ζr)²)]. Find r that maximizes X (resonance peak).',
+     s:[{t:'Minimize denominator D²=(1−r²)²+(2ζr)²'},{t:'dD²/dr=0→r_peak=√(1−2ζ²) (for ζ<1/√2)'}],a:'r_peak=√(1−2ζ²)',e:'Resonance peak is slightly below ωₙ. Engineers must keep operating speed away from r_peak to avoid fatigue failure.'},
+  ]
+});
+
+// ────────────────────────────────────────────────────────────────────────
+// CH 13 · MEAN VALUE THEOREM & ROLLE'S  (12 problems)
+// ────────────────────────────────────────────────────────────────────────
+DB.push({ id:'ch13', num:'13', title:"Mean Value & Rolle's Theorems", tier:'Theory', color:'#b388ff',
+  intro:'MVT guarantees that the instantaneous rate equals the average rate somewhere. It justifies error bounds, speed cameras, and the proof of every integration theorem.',
+  keys:'Rolle: f(a)=f(b)→∃c: f\'(c)=0 · MVT: f\'(c)=[f(b)−f(a)]/(b−a) · Conditions: continuous [a,b], differentiable (a,b) · Applications: speed, inequalities, root-counting',
+  P:[
+    {n:'13.01',d:1,q:'Verify Rolle\'s for <m>f(x)=x²−4x+3<\/m> on [1,3].',
+     s:[{t:'f(1)=f(3)=0. f\'=2x−4=0→x=2∈(1,3) ✓'}],a:'c=2'},
+    {n:'13.02',d:2,q:'Apply MVT to <m>f(x)=x³<\/m> on [0,2]. Find c.',
+     s:[{t:'Average rate=(8−0)/2=4. f\'(c)=3c²=4→c=2/√3≈1.155'}],a:'c=2/√3≈1.155'},
+    {n:'13.03',d:2,q:'A car travels 200km in 2h. Prove it exceeded 100km/h at some instant.',
+     s:[{t:'Average speed=100km/h. By MVT: ∃t* where instantaneous speed=100km/h ✓'}],a:'Guaranteed by MVT',e:'Mathematical basis of speed camera enforcement.'},
+    {n:'13.04',d:2,q:'Use MVT to prove <m>|sin a − sin b| ≤ |a−b|<\/m>.',
+     s:[{t:'MVT: sin a − sin b = cos(c)(a−b). |cosc|≤1 → ✓'}],a:'|sin a − sin b| ≤ |a−b| ✓',e:'Lipschitz condition for sin: bounds angle approximation error in servo control.'},
+    {n:'13.05',d:2,q:'Rolle\'s Theorem for <m>f(x)=sin x<\/m> on [0,π].',
+     s:[{t:'f(0)=f(π)=0. f\'=cosx=0 at x=π/2∈(0,π) ✓'}],a:'c=π/2'},
+    {n:'13.06',d:3,q:'Does Rolle\'s apply to <m>f(x)=|x|<\/m> on [−1,1]?',
+     s:[{t:'f(−1)=f(1)=1. But f\'(0) DNE (corner) → condition fails → theorem does not apply'}],a:'No — not differentiable at x=0',e:'Differentiability is required. Functions with corners need special treatment.'},
+    {n:'13.07',d:3,q:'Use MVT to estimate <m>√26<\/m>.',
+     s:[{t:'f(x)=√x at a=25. f\'(25)=1/10'},{t:'√26≈5+1/10=5.1 (actual 5.099)'}],a:'√26≈5.1',e:'MVT-based linear approximation: used in calculator algorithms.'},
+    {n:'13.08',d:3,q:'How many real roots does <m>x⁵+x+1=0<\/m> have?',
+     s:[{t:'f\'=5x⁴+1≥1>0 everywhere → strictly increasing → at most 1 root'},{t:'f(−1)=−1<0, f(0)=1>0 → exactly 1 root by IVT'}],a:'Exactly 1 real root (in (−1,0))',e:'Root counting using Rolle\'s: strict monotonicity → at most one root.'},
+    {n:'13.09',d:3,q:'Use MVT to prove: f\'=0 everywhere ⟹ f=constant.',
+     s:[{t:'For any x₁,x₂: f(x₂)−f(x₁)=f\'(c)(x₂−x₁)=0 → f(x₁)=f(x₂) ✓'}],a:'Proved: f\'=0 → f=constant'},
+    {n:'13.10',d:4,q:'MVT error bound: bound error in linearization of <m>cos(0.1)<\/m> at a=0.',
+     s:[{t:'|f(x)−L(x)|≤M|x−a|²/2 where M=max|f\'\'|=1'},{t:'Error≤(0.1)²/2=0.005. Actual: 0.005 ✓'}],a:'Error ≤ 0.005'},
+    {n:'13.11',d:4,q:'Prove <m>eˣ ≥ 1+x<\/m> for all x using MVT.',
+     s:[{t:'MVT on [0,x]: eˣ−1=eᶜ·x for some c∈(0,x). eᶜ≥1 → eˣ−1≥x → eˣ≥1+x ✓'}],a:'eˣ ≥ 1+x proved ✓',e:'Used in stability proofs for exponential decay systems.'},
+    {n:'13.12',d:4,q:'A chemical reaction rate drops from 0.5 to 0.1 mol/s in 10s. What does MVT guarantee?',
+     s:[{t:'Average change=(0.1−0.5)/10=−0.04 mol/s²'},{t:'∃ instant where dr/dt=−0.04 mol/s²'}],a:'∃ instant with rate of change −0.04 mol/s²',e:'MVT is used in reaction kinetics to guarantee existence of a specific deceleration rate.'},
+  ]
+});
+
+// ────────────────────────────────────────────────────────────────────────
+// CH 14 · NEWTON'S METHOD  (12 problems)
+// ────────────────────────────────────────────────────────────────────────
+DB.push({ id:'ch14', num:'14', title:"Newton's Method", tier:'Computational', color:'#ff6b35',
+  intro:'Newton\'s Method uses tangent lines to converge rapidly to roots. It powers most numerical solvers — from FEM equilibrium iterations to engine control unit computations.',
+  keys:'x_{n+1}=xₙ−f(xₙ)/f\'(xₙ) · Quadratic convergence · Need: good initial guess · Failure: f\'=0, cycling, or divergence · Engineering nonlinear solvers',
+  P:[
+    {n:'14.01',d:1,q:'Write the Newton\'s iteration for <m>f(x)=x²−5<\/m>.',
+     s:[{t:'x_{n+1}=xₙ−(xₙ²−5)/(2xₙ)=(xₙ+5/xₙ)/2'}],a:'x_{n+1}=(xₙ+5/xₙ)/2',e:'Babylonian square root algorithm — Newton\'s method converges to √5.'},
+    {n:'14.02',d:2,q:'3 iterations for <m>x²−2=0<\/m> from x₀=1.',
+     s:[{t:'x₁=1.5, x₂=1.4167, x₃≈1.4142=√2 ✓'}],a:'x₃≈1.4142'},
+    {n:'14.03',d:2,q:'Apply Newton\'s to <m>x³−x−1=0<\/m> near x₀=1.5.',
+     s:[{t:'x₁=1.5−(0.875/5.75)≈1.348'},{t:'x₂≈1.327, x₃≈1.3247'}],a:'Root≈1.3247',e:'Cubic roots appear in characteristic equations of 3rd-order systems.'},
+    {n:'14.04',d:2,q:'When does Newton\'s Method fail?',
+     s:[{t:'(1) f\'(xₙ)=0: division by zero. (2) Cycling between two points. (3) Bad initial guess → wrong root or divergence. (4) Cusp/kink → slow convergence.'}],a:'Fails at f\'=0, near cusps, or from bad initial guesses'},
+    {n:'14.05',d:3,q:'Solve <m>cos x = x<\/m> from x₀=1.',
+     s:[{t:'f=cosx−x, f\'=−sinx−1'},{t:'x₁=1−(−0.4597)/(−1.8415)=0.7503'},{t:'x₂≈0.7391 (Dottie number)'}],a:'x≈0.7391',e:'Fixed point of cosine — models steady-state iteration in numerical algorithms.'},
+    {n:'14.06',d:3,q:'Find √7 using Newton\'s from x₀=3.',
+     s:[{t:'x_{n+1}=(xₙ+7/xₙ)/2'},{t:'x₁≈2.667, x₂≈2.646, x₃≈2.6458'}],a:'√7≈2.6458'},
+    {n:'14.07',d:3,q:'Find root of <m>eˣ=3x<\/m> near x=1.5.',
+     s:[{t:'f=eˣ−3x, f\'=eˣ−3. x₁=1.5−(−0.018)/1.482≈1.512'}],a:'Root≈1.512'},
+    {n:'14.08',d:3,q:'Show Newton\'s for <m>xⁿ=A<\/m> gives <m>x_{k+1}=[(n−1)x_k+A/x_k^(n−1)]/n<\/m>.',
+     s:[{t:'f=xⁿ−A, f\'=nxⁿ⁻¹'},{t:'x_{k+1}=x_k−(x_k^n−A)/(nx_k^(n−1))=[(n−1)x_k+A/x_k^(n−1)]/n ✓'}],a:'Recurrence derived ✓',e:'For n=2: Babylonian algorithm; n=3: cube root algorithm.'},
+    {n:'14.09',d:4,q:'Nonlinear spring: <m>100x+500x³=15<\/m>. Find x starting from x₀=0.1.',
+     s:[{t:'f=100x+500x³−15, f\'=100+1500x²'},{t:'x₁=0.1−(−4.5)/115≈0.139'},{t:'x₂≈0.137'}],a:'x≈0.137m',e:'Nonlinear spring equations arise in rubber mounts and snap-through buckling.'},
+    {n:'14.10',d:4,q:'Why does Newton\'s diverge for <m>f(x)=x^(1/3)<\/m> from x₀≠0?',
+     s:[{t:'f\'=(1/3)x^(−2/3). x_{n+1}=xₙ−xₙ^(1/3)·3xₙ^(2/3)=xₙ−3xₙ=−2xₙ'},{t:'Iteration: x₀→−2x₀→4x₀→... diverges!'}],a:'Diverges: each step doubles and flips sign (cusp at x=0)',e:'Newton\'s must be used carefully near cusps — common in contact mechanics models.'},
+    {n:'14.11',d:4,q:'Colebrook pipe friction: one Newton iteration for ε/D=0.001, Re=50000.',
+     s:[{t:'Let x=1/√f. Initial guess x₀≈7.07 (f≈0.02)'},{t:'g(x)=x+2log(0.001/3.7+2.51x/50000)=0'},{t:'After one iteration: f≈0.022'}],a:'f≈0.022',e:'Colebrook equation has no closed form — Newton\'s method is used in every CFD and pipe design tool.'},
+    {n:'14.12',d:4,q:'Use IVT to bracket a root of <m>f(x)=x³+2x−5<\/m>, then do 2 Newton iterations.',
+     s:[{t:'f(1)=−2<0, f(2)=7>0 → root in (1,2). Start x₀=1.5'},{t:'f(1.5)=3.375+3−5=1.375, f\'=6.25+2=8.25. x₁=1.5−1.375/8.25≈1.333'},{t:'x₂≈1.328'}],a:'Root≈1.328 (actual: 1.3284)',e:'IVT brackets the root, Newton\'s method converges — the standard two-step numerical approach.'},
+  ]
+});
+
+// ────────────────────────────────────────────────────────────────────────
+// CH 15 · CURVE SKETCHING & CURVE TRACING  (18 problems)
+// ────────────────────────────────────────────────────────────────────────
+DB.push({ id:'ch15', num:'15', title:'Curve Sketching & Curve Tracing', tier:'Synthesis', color:'#ffd700',
+  intro:'Curve sketching synthesises all calculus tools into a complete function portrait: domain, intercepts, symmetry, asymptotes, monotonicity, concavity, extrema, and inflections.',
+  keys:'Domain & intercepts · Even/odd symmetry · Vertical/horizontal/oblique asymptotes · f\' sign → monotonicity · f\'\' sign → concavity · Extrema & inflection points',
+  P:[
+    {n:'15.01',d:2,q:'Complete sketch of <m>f(x)=x³−3x<\/m>.',
+     s:[{t:'Intercepts: x=0,±√3. Odd function.'},{t:'f\'=3(x+1)(x−1). Max(−1,2), Min(1,−2)'},{t:'f\'\'=6x. Inflection (0,0). Concave down x<0, up x>0.'}],a:'Local max(−1,2); min(1,−2); inflection(0,0); odd function'},
+    {n:'15.02',d:2,q:'Sketch <m>f(x)=x/(x²+1)<\/m>.',
+     s:[{t:'H.A. y=0 as x→±∞. No V.A. Odd function.'},{t:'f\'=(1−x²)/(x²+1)². Max(1,1/2), Min(−1,−1/2).'},{t:'Inflections at x=0,±√3'}],a:'Max(1,1/2); Min(−1,−1/2); H.A. y=0'},
+    {n:'15.03',d:2,q:'Sketch <m>f(x)=e^(−x²)<\/m> (Gaussian).',
+     s:[{t:'Even function. f(0)=1 (global max). H.A. y=0.'},{t:'Inflections at (±1/√2, e^(−1/2))'}],a:'Global max at (0,1); inflections at (±1/√2, 1/√e)'},
+    {n:'15.04',d:3,q:'Trace <m>y=(x²−1)/(x²+1)<\/m>.',
+     s:[{t:'H.A. y=1. No V.A. Even function. y(0)=−1 (global min).'},{t:'x-intercepts: y=0→x=±1. Max: y→1 as x→±∞'}],a:'H.A. y=1; global min −1 at x=0; even function'},
+    {n:'15.05',d:3,q:'Sketch <m>f(x)=x+1/x<\/m>. Include oblique asymptote.',
+     s:[{t:'V.A. x=0. For large |x|: f≈x → O.A. y=x'},{t:'f\'=1−1/x²=0→x=±1. Local min(1,2) and max(−1,−2)'}],a:'O.A. y=x; V.A. x=0; local min(1,2); max(−1,−2)'},
+    {n:'15.06',d:3,q:'Trace <m>y=xe^(−x)<\/m>.',
+     s:[{t:'Intercept (0,0). H.A. y=0 as x→+∞.'},{t:'Max at x=1: f=1/e. Inflection at x=2.'}],a:'Max(1,1/e)≈(1,0.368); inflection(2,2e⁻²); H.A. y=0'},
+    {n:'15.07',d:3,q:'Find oblique asymptote of <m>f(x)=(2x³+x²−3)/(x²−1)<\/m>.',
+     s:[{t:'Divide: 2x³+x²−3=(x²−1)(2x+1)+(2x−2)'},{t:'f(x)=2x+1+(2x−2)/(x²−1)→y=2x+1 as x→±∞'}],a:'O.A.: y=2x+1'},
+    {n:'15.08',d:3,q:'Trace <m>y=ln(x²+1)<\/m>.',
+     s:[{t:'Even. f(0)=0 (global min). f\'\'=2(1−x²)/(x²+1)²=0 at x=±1'},{t:'Inflections (±1,ln2). Always concave down outside ±1.'}],a:'Global min(0,0); inflections(±1,ln2); even; unbounded above'},
+    {n:'15.09',d:4,q:'Complete trace of <m>y=(x³)/(x²−1)<\/m>.',
+     s:[{t:'V.A. x=±1. O.A. y=x.'},{t:'f\'=x²(x²−3)/(x²−1)². CP: x=0,±√3'},{t:'Local min at x=√3: f=3√3/2. Local max at x=−√3: f=−3√3/2'}],a:'V.A. x=±1; O.A. y=x; local extrema at x=±√3'},
+    {n:'15.10',d:4,q:'Trace <m>y=x⁴−4x³<\/m>.',
+     s:[{t:'f\'=4x²(x−3). CP: x=0 (inflection-type), x=3 (min)'},{t:'f\'\'=12x(x−2). Inflections at x=0 and x=2.'},{t:'f(3)=−27 (global min on ℝ for x>0)'}],a:'Min(3,−27); inflections(0,0) and (2,−16)'},
+    {n:'15.11',d:4,q:'Trace <m>y=x·ln x<\/m> for x>0.',
+     s:[{t:'As x→0⁺: xlnx→0. x-int: x=1. Min at x=1/e: f=−1/e'},{t:'f\'\'=1/x>0 → always concave up (no inflection)'}],a:'Min(1/e,−1/e); always concave up; smooth approach to origin'},
+    {n:'15.12',d:4,q:'Trace the polar curve <m>r=1+cosθ<\/m> (cardioid). Find area.',
+     s:[{t:'θ=0: r=2. θ=π: r=0 (cusp). Heart-shaped.'},{t:'Area=½∫₀²π(1+cosθ)²dθ=½∫(1+2cosθ+cos²θ)dθ=½[2π+π]=3π/2'}],a:'Cardioid; Area=3π/2',e:'Cardioid patterns appear in directional microphone/antenna polar plots.'},
+    {n:'15.13',d:4,q:'Trace <m>y=arctan(x)<\/m> completely.',
+     s:[{t:'Domain: all x. H.A.: y=±π/2. Odd function.'},{t:'f\'=1/(1+x²)>0 always → strictly increasing, no extrema'},{t:'f\'\'=−2x/(1+x²)². Inflection at x=0. Concave up x<0.'}],a:'H.A. y=±π/2; strictly increasing; inflection(0,0); S-curve'},
+    {n:'15.14',d:4,q:'Trace engineering stress-strain curve <m>σ=Eε−kε³<\/m>.',
+     s:[{t:'dσ/dε=E−3kε²=0 at ε_y=√(E/3k) → maximum stress'},{t:'d²σ/dε²=−6kε<0 at ε_y → concave down → instability after yield'},{t:'σ_max=(2E/3)√(E/3k)'}],a:'Yield at ε=√(E/3k); σ_max=(2E/3)√(E/3k)',e:'The yield point is where the tangent stiffness dσ/dε first reaches zero — critical for plastic design.'},
+    {n:'15.15',d:4,q:'Parametric curve: <m>x=t²,y=t³−3t<\/m>. Find self-intersection.',
+     s:[{t:'Self-intersection: same (x,y) at t₁≠t₂. x: t₁²=t₂²→t₂=−t₁'},{t:'y: −t₁³+3t₁=t₁³−3t₁→t₁=±√3'},{t:'Self-intersection at (3,0)'}],a:'Self-intersection at (3,0) when t=±√3'},
+    {n:'15.16',d:4,q:'Sketch <m>f(x)=x^(2/3)(x−5)<\/m> noting cusps.',
+     s:[{t:'f\'=(5/3)(x−2)/x^(1/3). CP: x=0 (cusp/max), x=2 (min)'},{t:'f(0)=0 local max; f(2)≈−4.76 local min. Inflection at x=−1'}],a:'Cusp+max at x=0; min≈−4.76 at x=2; inflection x=−1'},
+    {n:'15.17',d:4,q:'Trace <m>y=sin x+sin(2x)<\/m> on [0,2π]. Locate extrema.',
+     s:[{t:'y\'=cosx+2cos(2x)=0. Use 4cos²x+cosx−2=0→cosx=(−1±√33)/8'},{t:'4 extrema: two maxima and two minima in (0,2π)'}],a:'4 extrema (2 maxima near x≈1.0,5.3; 2 minima near x≈2.6,3.7)'},
+    {n:'15.18',d:4,q:'Find the inflection of the logistic curve, sketch the S-shape, and identify the maximum growth rate.',
+     s:[{t:'N=K/(1+Ce^(−rt)). Inflection at N=K/2'},{t:'Maximum growth rate: N\'=rN(1−N/K) maximized at N=K/2 → N\'_max=rK/4'},{t:'S-curve: concave up below K/2, down above K/2'}],a:'Inflection at N=K/2; max growth rate=rK/4; S-curve shape',e:'Logistic model for population, battery charging, and epidemic growth — inflection = maximum rate.'},
+  ]
+});
+
+// ────────────────────────────────────────────────────────────────────────
+// CH 16 · EXTREME VALUES — ABSOLUTE & CONSTRAINED  (14 problems)
+// ────────────────────────────────────────────────────────────────────────
+DB.push({ id:'ch16', num:'16', title:'Extreme Values — Absolute & Constrained', tier:'Advanced', color:'#ff4d9e',
+  intro:'Finding absolute extrema on closed intervals, open domains, and under constraints. These problems are the direct output of optimization and safety-margin analysis.',
+  keys:'Absolute extrema: evaluate f at all CPs and endpoints · Open domains: check limits at boundaries · Engineering safety margins',
+  P:[
+    {n:'16.01',d:2,q:'Absolute extrema of <m>f(x)=3x²−12x+1<\/m> on [0,5].',
+     s:[{t:'f\'=6x−12=0→x=2. f(0)=1,f(2)=−11,f(5)=16'},{t:'Max=16 at x=5; Min=−11 at x=2'}],a:'Max=16 at x=5; Min=−11 at x=2'},
+    {n:'16.02',d:2,q:'Absolute minimum of <m>f(x)=x+4/x<\/m> on (0,∞).',
+     s:[{t:'f\'=1−4/x²=0→x=2. f(2)=4. f\'\'=8/x³>0→min'}],a:'Absolute min=4 at x=2',e:'This function models setup + operating costs in production planning.'},
+    {n:'16.03',d:3,q:'Extreme values of <m>f(x)=sin(x)·eˣ<\/m> on [0,2π].',
+     s:[{t:'f\'=eˣ(sinx+cosx)=0→tanx=−1→x=3π/4,7π/4'},{t:'f\'\'=2eˣcosx. f\'\'(3π/4)<0→MAX; f\'\'(7π/4)>0→MIN'}],a:'Max at x=3π/4; Min at x=7π/4'},
+    {n:'16.04',d:3,q:'Tank (open top, square base): Volume=32m³. Minimum surface area.',
+     s:[{t:'SA=x²+4xh with x²h=32→h=32/x²'},{t:'SA=x²+128/x. dSA/dx=2x−128/x²=0→x³=64→x=4m'},{t:'h=2m'}],a:'x=4m, h=2m; SA_min=48m²',e:'Minimum material container: result h=x/2 applies to many tank and box designs.'},
+    {n:'16.05',d:3,q:'Global max of <m>f(x)=x^n·e^(−x)<\/m> on (0,∞).',
+     s:[{t:'f\'=xⁿ⁻¹e⁻ˣ(n−x)=0→x=n'},{t:'f(n)=nⁿe⁻ⁿ (global maximum)'}],a:'Global max=nⁿe^(−n) at x=n',e:'Models gamma distribution of particle lifetimes and system failure rates.'},
+    {n:'16.06',d:3,q:'Shortest distance from (1,0) to parabola y²=4x.',
+     s:[{t:'Point (t²,2t). D²=(t²−1)²+4t²=(t²+1)². D=t²+1'},{t:'Min at t=0: D=1. Closest point: (0,0)'}],a:'Min distance=1 at (0,0)',e:'Closest approach to a parabola: used in cam-follower and mating surface clearance checking.'},
+    {n:'16.07',d:4,q:'Max area of rectangle inscribed in circle of radius R.',
+     s:[{t:'For a×b inscribed: a²+b²=(2R)². A=ab. Maximize by AM-GM: ab≤(a²+b²)/2=2R²/2=... A_max=2R²(at a=b=R√2)'}],a:'Max area=2R²; square (a=b=R√2)',e:'Maximum inscribed rectangle is a square — applies to cross-section optimization and slot antenna design.'},
+    {n:'16.08',d:4,q:'Temperature in rod: <m>T(x)=6x−x²<\/m>, 0≤x≤5. Find abs max and min.',
+     s:[{t:'T\'=6−2x=0→x=3. T(0)=0, T(3)=9, T(5)=5'},{t:'Max=9 at x=3; Min=0 at x=0'}],a:'Max T=9°C at x=3m; Min T=0°C at x=0',e:'Temperature extrema in heated rod: maximum at the midpoint confirms symmetric heating. Used in thermal stress analysis.'},
+    {n:'16.09',d:4,q:'Pressure vessel (spherical): V=4m³. Find R, wall thickness t=PR/(2σ), P=1MPa, σ=200MPa.',
+     s:[{t:'(4/3)πR³=4→R=(3/π)^(1/3)≈0.985m'},{t:'t=10⁶×0.985/(4×10⁸)=2.46mm'}],a:'R≈0.985m; t≈2.46mm',e:'Sphere = optimal pressure vessel shape (minimum surface area for volume → minimum wall material).'},
+    {n:'16.10',d:4,q:'Extreme values of <m>f(x)=arctan x − x/2<\/m>.',
+     s:[{t:'f\'=1/(1+x²)−1/2=0→x=±1'},{t:'f(1)=π/4−1/2≈0.285 (max); f(−1)=−π/4+1/2 (min)'}],a:'Local max π/4−1/2 at x=1; local min −π/4+1/2 at x=−1'},
+    {n:'16.11',d:4,q:'Maximize <m>f=xy<\/m> subject to <m>x+y=10<\/m>.',
+     s:[{t:'y=10−x. f=x(10−x). f\'=10−2x=0→x=y=5'},{t:'f_max=25 (AM-GM: xy≤((x+y)/2)²=25)'}],a:'x=y=5; max f=25',e:'AM-GM: product maximized when both quantities are equal — used in antenna array optimization.'},
+    {n:'16.12',d:4,q:'Bearing life: <m>C=P(L/L₀)^(1/3)<\/m>. If L doubles, how does C change?',
+     s:[{t:'C_new=P(2)^(1/3)=∛2·C_old≈1.26·C_old'}],a:'C increases by factor ∛2≈1.26 (26%)',e:'Bearing life equation: doubling required life reduces permissible load by factor ∛0.5. Key in bearing selection.'},
+    {n:'16.13',d:4,q:'Find point on line <m>2x+y=4<\/m> closest to origin.',
+     s:[{t:'D²=x²+(4−2x)²=5x²−16x+16. d/dx=10x−16=0→x=8/5'},{t:'y=4/5. D=4/√5=4√5/5'}],a:'Point (8/5, 4/5); distance=4√5/5',e:'Minimum distance to constraint: standard in tolerance analysis and clearance checking.'},
+    {n:'16.14',d:4,q:'Natural frequency cantilever with tip mass: <m>ωₙ=√(3EI/(mL³))<\/m>. m=2kg, L=0.5m, E=200GPa, I=5×10⁻⁸m⁴. Find fₙ.',
+     s:[{t:'ωₙ²=3(200×10⁹)(5×10⁻⁸)/(2×0.125)=120000→ωₙ=346.4rad/s'},{t:'fₙ=346.4/(2π)≈55.1Hz'}],a:'fₙ≈55.1Hz',e:'Machine at 3000RPM=50Hz is dangerously close to this beam\'s resonance — resonance avoidance is mandatory in design.'},
+  ]
+});
+
+// ────────────────────────────────────────────────────────────────────────
+// CH 17 · L'HÔPITAL'S RULE  (10 problems)
+// ────────────────────────────────────────────────────────────────────────
+DB.push({ id:'ch17', num:'17', title:"L'Hôpital's Rule", tier:'High Importance', color:'#00d4ff',
+  intro:"L'Hôpital's Rule resolves indeterminate forms 0/0 and ∞/∞ by differentiating numerator and denominator separately. With algebra, it also handles 0·∞, ∞−∞, 0⁰, 1^∞, ∞⁰.",
+  keys:'0/0 and ∞/∞ direct · 0·∞ → rewrite as ratio · Exponential forms → ln trick · Repeat if still indeterminate',
+  P:[
+    {n:'17.01',d:1,q:'<m>lim(x→0) sin x/x<\/m>',s:[{t:'0/0. Differentiate: cosx/1→1'}],a:'1'},
+    {n:'17.02',d:2,q:'<m>lim(x→1)(x³−1)/(x−1)<\/m>',s:[{t:'0/0. Diff: 3x²/1→3'}],a:'3'},
+    {n:'17.03',d:2,q:'<m>lim(x→∞) x^n·e^(−x)<\/m> for any n>0.',
+     s:[{t:'Apply n times: → n!/eˣ→0'}],a:'0',e:'Exponential dominates any polynomial — basis of stability analysis.'},
+    {n:'17.04',d:2,q:'<m>lim(x→0⁺) x ln x<\/m>',s:[{t:'lnx/(1/x)→−∞/∞. Diff: (1/x)/(−1/x²)=−x→0'}],a:'0'},
+    {n:'17.05',d:3,q:'<m>lim(x→0)(eˣ−1−x)/x²<\/m>',s:[{t:'0/0. Diff: (eˣ−1)/(2x)→0/0. Diff: eˣ/2→1/2'}],a:'1/2',e:'Coefficient of x² in Taylor series of eˣ.'},
+    {n:'17.06',d:3,q:'<m>lim(x→0⁺) x^x<\/m>',s:[{t:'0⁰. lny=xlnx→0→y→1'}],a:'1'},
+    {n:'17.07',d:3,q:'<m>lim(x→∞)(1+1/x)^x<\/m>',
+     s:[{t:'1^∞. lny=x·ln(1+1/x)→0/0→1. y→e'}],a:'e',e:'Definition of Euler\'s number.'},
+    {n:'17.08',d:3,q:'<m>lim(x→0)(tan x−x)/x³<\/m>',
+     s:[{t:'Repeatedly apply L\'H or use Taylor: tanx=x+x³/3+... → x³/3. Divide by x³: 1/3'}],a:'1/3'},
+    {n:'17.09',d:4,q:'<m>lim(x→0)(1−√(cosx))/x²<\/m>',
+     s:[{t:'Multiply by conjugate: (1−cosx)/[x²(1+√cosx)]. Use (1−cosx)/x²→1/2: result=(1/2)·(1/2)=1/4'}],a:'1/4'},
+    {n:'17.10',d:4,q:'Damping limit: <m>lim(ζ→1) sin(√(1−ζ²)·t)/√(1−ζ²)<\/m>.',
+     s:[{t:'Let ε=√(1−ζ²)→0: sin(εt)/ε → t·[sin(εt)/(εt)] → t'}],a:'t',e:'At critical damping: impulse response→t·e^(−t). Transition from sinusoidal to pure exponential response.'},
+  ]
+});
+</script>
+
+<script>
+// ═══════════════════════════════════════════════════════════════════
+// RENDER ENGINE
+// ═══════════════════════════════════════════════════════════════════
+const dlbl=['','Easy','Medium','Hard','Challenge'];
+const dclass=['','d1','d2','d3','d4'];
+function mf(s){return s.replace(/<m>(.*?)<\/m>/g,'<span class="m">$1<\/span>');}
+
+function renderP(p){
+  const stHtml=p.s.map(st=>`<div class="step"><p>${mf(st.t)}<\/p><\/div>`).join('');
+  const engHtml=p.e?`<div class="eng"><strong>⚙ Engineering:<\/strong> ${p.e}<\/div>`:'';
+  const id='p'+p.n.replace(/\./g,'_');
+  return `<div class="prob" id="${id}" data-d="${p.d}" data-txt="${p.q.replace(/<[^>]+>/g,'').toLowerCase()}">
+  <div class="ph" onclick="tgl(this)">
+    <span class="pn">${p.n}<\/span>
+    <div class="pq">${mf(p.q)}<\/div>
+    <div class="pm"><span class="dt ${dclass[p.d]}">${dlbl[p.d]}<\/span><div class="tog">+<\/div><\/div>
+  <\/div>
+  <div class="sol"><div class="sl">// solution<\/div><div class="steps">${stHtml}<\/div><div class="ans">${p.a}<\/div>${engHtml}<\/div>
+<\/div>`;
+}
+
+function renderCh(ch){
+  return `<div class="chapter" id="${ch.id}">
+  <div class="ch-hd">
+    <span class="ch-no">${ch.num}<\/span>
+    <h2 class="ch-ti" style="color:${ch.color}">${ch.title}<\/h2>
+    <span class="ch-tier" style="background:${ch.color}18;color:${ch.color};border:1px solid ${ch.color}33">${ch.tier}<\/span>
+  <\/div>
+  <div class="ch-line" style="background:${ch.color}60"><\/div>
+  <p class="ch-intro">${ch.intro}<\/p>
+  <div class="ch-keys"><strong>Key Skills<\/strong>${ch.keys}<\/div>
+  ${ch.P.map(renderP).join('')}
+<\/div>`;
+}
+
+// Build sidebar
+const sbnav=document.getElementById('sbnav');
+DB.forEach(ch=>{
+  const sec=document.createElement('div');
+  sec.className='sb-sec';
+  sec.style.color=ch.color+'66';
+  sec.textContent=ch.tier;
+  sbnav.appendChild(sec);
+  const lnk=document.createElement('div');
+  lnk.className='sb-lnk';
+  lnk.dataset.target=ch.id;
+  lnk.innerHTML=`<span>${ch.num}. ${ch.title.substring(0,28)}<\/span><span class="sb-cnt">${ch.P.length}<\/span>`;
+  lnk.addEventListener('click',()=>document.getElementById(ch.id).scrollIntoView({behavior:'smooth'}));
+  sbnav.appendChild(lnk);
+});
+
+// Render chapters
+document.getElementById('chs').innerHTML=DB.map(renderCh).join('');
+
+// Totals
+const tot=DB.reduce((s,c)=>s+c.P.length,0);
+document.getElementById('tot').textContent=tot;
+
+// Toggle
+let opened=new Set();
+function tgl(hdr){
+  const p=hdr.closest('.prob');
+  p.classList.toggle('open');
+  if(p.classList.contains('open')&&!opened.has(p.id)){
+    opened.add(p.id);
+    document.getElementById('solv').textContent=opened.size;
+  }
+}
+
+// Filter
+document.querySelectorAll('.fb').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.fb').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on');
+  const d=b.dataset.d;
+  document.querySelectorAll('.prob').forEach(p=>{p.style.display=(d==='all'||p.dataset.d===d)?'':'none';});
+}));
+
+// Search
+document.getElementById('srch').addEventListener('input',function(){
+  const q=this.value.toLowerCase();
+  document.querySelectorAll('.fb').forEach(x=>x.classList.remove('on'));
+  document.querySelector('[data-d="all"]').classList.add('on');
+  document.querySelectorAll('.prob').forEach(p=>{p.style.display=(q===''||p.dataset.txt.includes(q))?'':'none';});
+});
+
+// Expand All
+let xp=false;
+document.getElementById('xpall').addEventListener('click',()=>{
+  xp=!xp;
+  document.querySelectorAll('.prob').forEach(p=>p.classList[xp?'add':'remove']('open'));
+  document.getElementById('xpall').textContent=xp?'Collapse All':'Expand All';
+});
+
+// Progress bar
+window.addEventListener('scroll',()=>{
+  const pct=scrollY/(document.documentElement.scrollHeight-innerHeight)*100;
+  document.getElementById('prog').style.width=Math.min(100,pct)+'%';
+},{passive:true});
+
+// Active sidebar
+window.addEventListener('scroll',()=>{
+  let cur='';
+  document.querySelectorAll('.chapter').forEach(s=>{if(scrollY>=s.offsetTop-100)cur=s.id;});
+  document.querySelectorAll('.sb-lnk').forEach(l=>{
+    l.classList.toggle('act',l.dataset.target===cur);
+  });
+},{passive:true});
+</script>
+</body>
+</html>
